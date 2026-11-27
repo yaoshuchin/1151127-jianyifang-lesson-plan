@@ -180,35 +180,39 @@
           </div>
         </div>
 
-        <!-- 導航分頁 (Tabs) -->
+        <!-- 導航分頁 (Tabs) 依使用者指示更新標籤名稱 -->
         <nav class="flex space-x-1 sm:space-x-3 overflow-x-auto hide-scrollbar -mb-px pt-1 text-sm font-medium border-t border-slate-100">
           <button onclick="switchTab('tab-cover')" id="btn-tab-cover" class="tab-btn active-tab py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-blue-600 border-blue-600 whitespace-nowrap">
             <i class="fa-solid fa-envelope-open-text"></i>
-            <span>封面與觀課邀請函</span>
+            <span>邀請函</span>
           </button>
           <button onclick="switchTab('tab-plan')" id="btn-tab-plan" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-slate-500 hover:text-slate-700 border-transparent whitespace-nowrap">
             <i class="fa-solid fa-file-lines"></i>
-            <span>1. 教案檢視與精緻化</span>
+            <span>教案檢視</span>
           </button>
           <button onclick="switchTab('tab-worksheet')" id="btn-tab-worksheet" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-slate-500 hover:text-slate-700 border-transparent whitespace-nowrap">
             <i class="fa-solid fa-file-pen"></i>
-            <span>2. 差異化學習單/作業單</span>
+            <span>學習單/作業單</span>
           </button>
           <button onclick="switchTab('tab-ppt')" id="btn-tab-ppt" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-slate-500 hover:text-slate-700 border-transparent whitespace-nowrap">
             <i class="fa-solid fa-desktop"></i>
-            <span>3. 45分鐘簡報與引導話術</span>
+            <span>45分鐘簡報</span>
           </button>
           <button onclick="switchTab('tab-observation')" id="btn-tab-observation" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-slate-500 hover:text-slate-700 border-transparent whitespace-nowrap">
             <i class="fa-solid fa-clipboard-check"></i>
-            <span>4. 說課與觀課焦點評量</span>
+            <span>說課與觀課</span>
           </button>
           <button onclick="switchTab('tab-interactive')" id="btn-tab-interactive" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-amber-600 hover:text-amber-700 border-transparent whitespace-nowrap bg-amber-50/50 rounded-t-lg">
             <i class="fa-solid fa-gamepad"></i>
-            <span>5. 策略互動體驗區</span>
+            <span>互動體驗</span>
           </button>
           <button onclick="switchTab('tab-school')" id="btn-tab-school" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-emerald-600 hover:text-emerald-700 border-transparent whitespace-nowrap bg-emerald-50/50 rounded-t-lg">
             <i class="fa-solid fa-school"></i>
-            <span>6. 南投國中校園與地圖</span>
+            <span>南投國中</span>
+          </button>
+          <button onclick="switchTab('tab-qr')" id="btn-tab-qr" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-indigo-600 hover:text-indigo-700 border-transparent whitespace-nowrap bg-indigo-50/50 rounded-t-lg">
+            <i class="fa-solid fa-qrcode"></i>
+            <span>QR</span>
           </button>
         </nav>
       </div>
@@ -218,7 +222,7 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 
       <!-- ======================================================== -->
-      <!-- TAB 0: 網頁封面與觀課邀請函 (Welcome Invitation Cards)    -->
+      <!-- TAB 0: 邀請函 (Welcome Invitation Cards)                  -->
       <!-- ======================================================== -->
       <section id="tab-cover" class="tab-content space-y-8">
         
@@ -316,6 +320,10 @@
                 <span>檢視完整教案</span>
                 <i class="fa-solid fa-arrow-right"></i>
               </button>
+              <button onclick="switchTab('tab-qr')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs transition-colors flex items-center gap-1.5 shadow-md">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>QR 與縮網址</span>
+              </button>
               <button onclick="switchTab('tab-school')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition-colors flex items-center gap-1.5 shadow-md">
                 <i class="fa-solid fa-map-location-dot"></i>
                 <span>南投國中交通與校園</span>
@@ -328,7 +336,7 @@
       </section>
 
       <!-- ======================================================== -->
-      <!-- TAB 1: 教案完整檢視與精緻化                              -->
+      <!-- TAB 1: 教案檢視 (Lesson Plan & Matrix)                    -->
       <!-- ======================================================== -->
       <section id="tab-plan" class="tab-content hidden space-y-8">
         
@@ -786,7 +794,7 @@
 
 
       <!-- ======================================================== -->
-      <!-- TAB 2: 差異化學習單 / 作業單設計                         -->
+      <!-- TAB 2: 學習單/作業單 (Worksheets & Scaffolding)           -->
       <!-- ======================================================== -->
       <section id="tab-worksheet" class="tab-content hidden space-y-8">
         
@@ -1006,7 +1014,7 @@
 
 
       <!-- ======================================================== -->
-      <!-- TAB 3: 45分鐘教學簡報 (PPT) 規劃與教師逐字引導話術        -->
+      <!-- TAB 3: 45分鐘簡報 (Slide Deck & Teacher Script)           -->
       <!-- ======================================================== -->
       <section id="tab-ppt" class="tab-content hidden space-y-8">
         
@@ -1117,7 +1125,7 @@
 
 
       <!-- ======================================================== -->
-      <!-- TAB 4: 說課與觀課焦點評量資料                            -->
+      <!-- TAB 4: 說課與觀課 (Observation & Demonstration Kit)        -->
       <!-- ======================================================== -->
       <section id="tab-observation" class="tab-content hidden space-y-8">
         
@@ -1338,7 +1346,7 @@
 
 
       <!-- ======================================================== -->
-      <!-- TAB 5: 閱讀策略互動體驗區 (Interactive Widget)           -->
+      <!-- TAB 5: 互動體驗 (Interactive Widget)                      -->
       <!-- ======================================================== -->
       <section id="tab-interactive" class="tab-content hidden space-y-8">
         
@@ -1421,7 +1429,7 @@
       </section>
 
       <!-- ======================================================== -->
-      <!-- TAB 6: 南投國中校園簡介與地圖 (School & Google Maps)       -->
+      <!-- TAB 6: 南投國中 (School & Google Maps)                    -->
       <!-- ======================================================== -->
       <section id="tab-school" class="tab-content hidden space-y-8">
         
@@ -1649,6 +1657,218 @@
 
       </section>
 
+      <!-- ======================================================== -->
+      <!-- TAB 7: QR (QR Code 與縮網址及備用方案)                    -->
+      <!-- ======================================================== -->
+      <section id="tab-qr" class="tab-content hidden space-y-8">
+        
+        <!-- Header Banner -->
+        <div class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-white/10 pb-6 mb-6">
+            <div>
+              <span class="px-3 py-1 bg-indigo-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-full shadow-sm mb-2 inline-block">
+                行動存取 ｜ 掃碼快速進入
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-1">
+                成果網頁 QR Code 與縮網址服務
+              </h2>
+              <p class="text-indigo-200 text-xs sm:text-sm mt-1">
+                提供觀課教授、評審委員與夥伴教師手機掃碼直達，並配備 TinyURL 與 is.gd 備用分流縮網址
+              </p>
+            </div>
+
+            <!-- Password Info Box -->
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 text-xs space-y-2 flex-shrink-0 text-left">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-indigo-200">全站存取授權密碼：</span>
+                <span class="px-2.5 py-1 bg-amber-400 text-slate-950 font-mono font-black text-sm rounded-lg shadow-sm">049</span>
+              </div>
+              <p class="text-[11px] text-slate-300">手機掃碼開啟後，請輸入授權密碼 <code class="font-bold text-amber-300">049</code> 即可進入</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-white/5 p-4 rounded-xl border border-white/10 space-y-1">
+              <strong class="text-indigo-300 text-sm block"><i class="fa-solid fa-mobile-screen-button mr-1"></i> 手機掃描即用</strong>
+              <p class="text-slate-200">免手動輸入冗長網址，手機相機直接對準即可載入完整成果展演網頁。</p>
+            </div>
+            <div class="bg-white/5 p-4 rounded-xl border border-white/10 space-y-1">
+              <strong class="text-amber-300 text-sm block"><i class="fa-solid fa-shield-halved mr-1"></i> 多軌備用保障</strong>
+              <p class="text-slate-200">同時備妥主要 GitHub Pages 網址、TinyURL 縮網址及 is.gd 備用分流。</p>
+            </div>
+            <div class="bg-white/5 p-4 rounded-xl border border-white/10 space-y-1">
+              <strong class="text-emerald-300 text-sm block"><i class="fa-solid fa-print mr-1"></i> 實體桌牌列印友善</strong>
+              <p class="text-slate-200">點選圖片可放大至高解析度投影，或直接列印擺放於觀課簽到報到處。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- QR Code Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          
+          <!-- Card 1: Primary URL (GitHub Pages / TinyURL) -->
+          <div class="bg-white rounded-2xl p-6 border-2 border-indigo-200 shadow-md hover:shadow-xl transition-all flex flex-col justify-between space-y-4 relative group">
+            <div class="absolute -top-3 left-6 bg-indigo-600 text-white font-bold text-[11px] px-3 py-0.5 rounded-full shadow-sm">
+              ★ 主要推薦入口
+            </div>
+
+            <div class="space-y-2 text-center pt-2">
+              <h3 class="font-bold text-slate-900 text-base">官方正式線上網址</h3>
+              <p class="text-xs text-slate-500">GitHub Pages 穩定託管版本</p>
+            </div>
+
+            <!-- QR Image Box -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer group-hover:border-indigo-400 transition-colors" onclick="openLightbox('assets/qr_primary.png', '成果網頁 正式入口 QR Code')">
+              <div class="w-48 h-48 bg-white p-2 rounded-xl shadow-sm border border-slate-200 overflow-hidden flex items-center justify-center">
+                <img src="assets/qr_primary.png" alt="正式網址QR Code" class="w-full h-full object-contain group-hover:scale-105 transition-transform" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https://yaoshuchin.github.io/1151127-jianyifang-lesson-plan/'">
+              </div>
+              <span class="text-[11px] text-indigo-600 font-bold mt-2.5 inline-flex items-center gap-1">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大 QR 碼
+              </span>
+            </div>
+
+            <!-- Links & Copy Box -->
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 font-mono text-[11px] break-all text-slate-700">
+                <span class="text-slate-400 font-sans block text-[10px]">完整網址：</span>
+                https://yaoshuchin.github.io/1151127-jianyifang-lesson-plan/
+              </div>
+
+              <div class="p-2.5 bg-indigo-50 rounded-xl border border-indigo-200 font-mono text-xs text-indigo-900 flex items-center justify-between">
+                <div>
+                  <span class="text-indigo-400 font-sans block text-[10px]">主要縮網址 (TinyURL)：</span>
+                  <strong>https://tinyurl.com/2be4gr4f</strong>
+                </div>
+                <button onclick="copyToClipboard('https://tinyurl.com/2be4gr4f', this)" class="px-2.5 py-1 bg-white hover:bg-indigo-600 hover:text-white border border-indigo-300 rounded-lg text-indigo-700 font-bold transition-colors">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <a href="https://yaoshuchin.github.io/1151127-jianyifang-lesson-plan/" target="_blank" class="flex-1 py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-center transition-colors shadow-sm">
+                  開啟連結 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+                </a>
+                <button onclick="copyToClipboard('https://yaoshuchin.github.io/1151127-jianyifang-lesson-plan/', this)" class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-colors">
+                  複製完整網址
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Backup Short Link (is.gd) -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all flex flex-col justify-between space-y-4 group">
+            <div class="space-y-2 text-center pt-2">
+              <div class="inline-block px-2.5 py-0.5 bg-amber-100 text-amber-800 font-bold text-[11px] rounded-full">
+                備用分流方案
+              </div>
+              <h3 class="font-bold text-slate-900 text-base">備用縮網址 (is.gd)</h3>
+              <p class="text-xs text-slate-500">超短字元，極速轉發分流</p>
+            </div>
+
+            <!-- QR Image Box -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer group-hover:border-amber-400 transition-colors" onclick="openLightbox('assets/qr_isgd.png', '備用縮網址 (is.gd) QR Code')">
+              <div class="w-48 h-48 bg-white p-2 rounded-xl shadow-sm border border-slate-200 overflow-hidden flex items-center justify-center">
+                <img src="assets/qr_isgd.png" alt="備用縮網址QR Code" class="w-full h-full object-contain group-hover:scale-105 transition-transform" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https://is.gd/lfAmGS'">
+              </div>
+              <span class="text-[11px] text-amber-600 font-bold mt-2.5 inline-flex items-center gap-1">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大 QR 碼
+              </span>
+            </div>
+
+            <!-- Links & Copy Box -->
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 bg-amber-50 rounded-xl border border-amber-200 font-mono text-xs text-amber-950 flex items-center justify-between">
+                <div>
+                  <span class="text-amber-700 font-sans block text-[10px]">備用縮網址 (is.gd)：</span>
+                  <strong>https://is.gd/lfAmGS</strong>
+                </div>
+                <button onclick="copyToClipboard('https://is.gd/lfAmGS', this)" class="px-2.5 py-1 bg-white hover:bg-amber-600 hover:text-white border border-amber-300 rounded-lg text-amber-800 font-bold transition-colors">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+
+              <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-500 leading-tight">
+                如遇外網線路繁忙或特定電信阻擋，可直接使用此備用縮網址存取。
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <a href="https://is.gd/lfAmGS" target="_blank" class="flex-1 py-2 px-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-center transition-colors shadow-sm">
+                  開啟備用連結 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+                </a>
+                <button onclick="copyToClipboard('https://is.gd/lfAmGS', this)" class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-colors">
+                  複製縮網址
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: GitHub Repository -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-md hover:shadow-xl transition-all flex flex-col justify-between space-y-4 group">
+            <div class="space-y-2 text-center pt-2">
+              <div class="inline-block px-2.5 py-0.5 bg-slate-100 text-slate-700 font-bold text-[11px] rounded-full">
+                開源與教案檔案下載
+              </div>
+              <h3 class="font-bold text-slate-900 text-base">備用 GitHub 專案倉庫</h3>
+              <p class="text-xs text-slate-500">原始檔、完整 Word 教案與素材庫</p>
+            </div>
+
+            <!-- QR Image Box -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer group-hover:border-slate-500 transition-colors" onclick="openLightbox('assets/qr_repo.png', 'GitHub 專案原始碼倉庫 QR Code')">
+              <div class="w-48 h-48 bg-white p-2 rounded-xl shadow-sm border border-slate-200 overflow-hidden flex items-center justify-center">
+                <img src="assets/qr_repo.png" alt="GitHub倉庫QR Code" class="w-full h-full object-contain group-hover:scale-105 transition-transform" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https://github.com/yaoshuchin/1151127-jianyifang-lesson-plan'">
+              </div>
+              <span class="text-[11px] text-slate-600 font-bold mt-2.5 inline-flex items-center gap-1">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大 QR 碼
+              </span>
+            </div>
+
+            <!-- Links & Copy Box -->
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 font-mono text-[11px] break-all text-slate-700">
+                <span class="text-slate-400 font-sans block text-[10px]">GitHub Repository：</span>
+                https://github.com/yaoshuchin/1151127-jianyifang-lesson-plan
+              </div>
+
+              <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-500 leading-tight">
+                包含 <strong>簡怡芳-教學計劃(教案)P-2-R.docx</strong> 原始檔案、高畫質邀請卡與教學素材。
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <a href="https://github.com/yaoshuchin/1151127-jianyifang-lesson-plan" target="_blank" class="flex-1 py-2 px-3 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl text-center transition-colors shadow-sm">
+                  開啟倉庫 <i class="fa-brands fa-github ml-1"></i>
+                </a>
+                <button onclick="copyToClipboard('https://github.com/yaoshuchin/1151127-jianyifang-lesson-plan', this)" class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-colors">
+                  複製倉庫網址
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Print-friendly Reception Desk Stand Display (立牌提示區) -->
+        <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-dashed border-amber-300 rounded-2xl p-6 text-xs text-amber-900 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-amber-200 rounded-xl flex items-center justify-center text-amber-800 text-2xl flex-shrink-0">
+              <i class="fa-solid fa-print"></i>
+            </div>
+            <div class="space-y-1">
+              <strong class="text-sm text-amber-950 font-bold block">觀課報到處實體立牌列印提示</strong>
+              <p class="text-amber-800">
+                實習教師可直接點選上方任一 QR Code 放大至全螢幕進行單頁列印，擺放於「南投國中 資源教室 3」門口簽到處，方便觀課委員入座時掃描入站。
+              </p>
+            </div>
+          </div>
+          <button onclick="window.print()" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl transition-all shadow-sm flex items-center gap-2 flex-shrink-0">
+            <i class="fa-solid fa-print"></i>
+            <span>列印本頁 QR Code</span>
+          </button>
+        </div>
+
+      </section>
+
     </main>
 
     <!-- Footer -->
@@ -1682,6 +1902,12 @@
     <div class="max-w-5xl max-h-[85vh] p-2 flex items-center justify-center">
       <img id="lightboxImg" src="" alt="放大檢視" class="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl">
     </div>
+  </div>
+
+  <!-- Toast Notification for Copy -->
+  <div id="copyToast" class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="copyToastText">已成功複製到剪貼簿！</span>
   </div>
 
 
@@ -1758,7 +1984,7 @@
       }
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('active-tab', 'text-blue-600', 'border-blue-600', 'text-emerald-600', 'border-emerald-600', 'text-amber-600', 'border-amber-600');
+        btn.classList.remove('active-tab', 'text-blue-600', 'border-blue-600', 'text-emerald-600', 'border-emerald-600', 'text-amber-600', 'border-amber-600', 'text-indigo-600', 'border-indigo-600');
         btn.classList.add('text-slate-500', 'border-transparent');
       });
 
@@ -1768,12 +1994,42 @@
           activeBtn.classList.add('active-tab', 'text-emerald-600', 'border-emerald-600');
         } else if (tabId === 'tab-interactive') {
           activeBtn.classList.add('active-tab', 'text-amber-600', 'border-amber-600');
+        } else if (tabId === 'tab-qr') {
+          activeBtn.classList.add('active-tab', 'text-indigo-600', 'border-indigo-600');
         } else {
           activeBtn.classList.add('active-tab', 'text-blue-600', 'border-blue-600');
         }
         activeBtn.classList.remove('text-slate-500', 'border-transparent');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ----------------------------------------------------
+    // Clipboard Copy Helper
+    // ----------------------------------------------------
+    function copyToClipboard(text, btnElement) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('已複製網址：' + text);
+        if (btnElement) {
+          const originalHtml = btnElement.innerHTML;
+          btnElement.innerHTML = '<i class="fa-solid fa-check text-emerald-500"></i>';
+          setTimeout(() => {
+            btnElement.innerHTML = originalHtml;
+          }, 1500);
+        }
+      }).catch(err => {
+        showToast('複製失敗，請手動複製');
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('copyToast');
+      const text = document.getElementById('copyToastText');
+      text.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
     }
 
     // ----------------------------------------------------
