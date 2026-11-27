@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>簡怡芳實習教師 教學計畫成果網頁 | Dream Jobs, Two Sides!</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            display: ['Outfit', '"Noto Sans TC"', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            },
+            amberBrand: {
+              500: '#f59e0b',
+              600: '#d97706'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      scroll-behavior: smooth;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      .tab-content {
+        display: block !important;
+        page-break-after: always;
+      }
+    }
+    /* Shake animation for incorrect password */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-10px); }
+      40%, 80% { transform: translateX(10px); }
+    }
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ======================================================== -->
+  <!-- 密碼保護遮罩 (Password Gate: 049)                          -->
+  <!-- ======================================================== -->
+  <div id="passwordGate" class="fixed inset-0 z-50 bg-slate-900/90 backdrop-blur-md flex items-center justify-center p-4 transition-opacity duration-300">
+    <div id="gateCard" class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 border border-slate-100 text-center relative overflow-hidden">
+      <!-- Top Decorative Accent -->
+      <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-blue-600 via-indigo-600 to-amber-500"></div>
+
+      <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl shadow-inner">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+
+      <h2 class="text-2xl font-bold text-slate-900 tracking-tight">實習教師教案成果展</h2>
+      <p class="text-sm text-slate-500 mt-1">簡怡芳 老師 ｜ 國中英語資源班教學演示</p>
+
+      <div class="my-6 p-4 bg-slate-50 rounded-xl border border-slate-200/80 text-left">
+        <div class="flex items-center text-xs font-semibold text-slate-600 mb-1">
+          <i class="fa-solid fa-shield-halved text-blue-600 mr-1.5"></i> 訪客安全驗證
+        </div>
+        <p class="text-xs text-slate-500">本教學成果包含特殊需求學生個別化評估與教案教材資料，請輸入存取授權密碼開啟。</p>
+      </div>
+
+      <form id="gateForm" onsubmit="handlePasswordSubmit(event)" class="space-y-4">
+        <div class="relative">
+          <input 
+            type="password" 
+            id="passwordInput" 
+            maxlength="10" 
+            placeholder="請輸入密碼 (預設: 049)" 
+            class="w-full px-4 py-3 text-center text-xl font-mono tracking-widest bg-slate-100 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:bg-white focus:outline-none transition-all placeholder:text-slate-400 placeholder:text-sm placeholder:font-sans placeholder:tracking-normal"
+            autofocus
+          />
+          <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-3.5 text-slate-400 hover:text-slate-600">
+            <i id="pwdEye" class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+
+        <div id="gateError" class="hidden text-rose-500 text-xs font-semibold flex items-center justify-center gap-1">
+          <i class="fa-solid fa-circle-exclamation"></i> 密碼錯誤，請重新輸入！
+        </div>
+
+        <button 
+          type="submit" 
+          class="w-full py-3.5 px-6 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold rounded-xl shadow-lg shadow-blue-500/25 transition-all transform active:scale-95 flex items-center justify-center gap-2">
+          <span>解鎖進入成果網頁</span>
+          <i class="fa-solid fa-arrow-right text-sm"></i>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-400 flex justify-between items-center">
+        <span>授權訪客身分：輔導教授 / 評審委員</span>
+        <span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded font-mono font-medium">密碼: 049</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- 主內容區 (Main Portal)                                   -->
+  <!-- ======================================================== -->
+  <div id="mainContent" class="flex-1 flex flex-col opacity-0 pointer-events-none transition-opacity duration-300">
+    
+    <!-- 頂部導航欄 (Header) -->
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200 no-print shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          
+          <!-- Logo & Title -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/20 font-bold text-lg">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">簡怡芳 實習教師 教學計畫成果網頁</h1>
+                <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                  英語8年級資源班
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 hidden sm:block">Dream Jobs, Two Sides! 夢想工作，不只一面！(Pros and Cons 閱讀策略)</p>
+            </div>
+          </div>
+
+          <!-- Quick Actions & Auth -->
+          <div class="flex items-center gap-2">
+            <button onclick="window.print()" title="列印或另存PDF" class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors flex items-center gap-1.5">
+              <i class="fa-solid fa-print"></i>
+              <span class="hidden sm:inline">列印 / 匯出</span>
+            </button>
+            <button onclick="lockPortal()" title="鎖定頁面" class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 rounded-lg transition-colors flex items-center gap-1.5">
+              <i class="fa-solid fa-lock"></i>
+              <span class="hidden sm:inline">重新鎖定</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 導航分頁 (Tabs) -->
+        <nav class="flex space-x-1 sm:space-x-4 overflow-x-auto hide-scrollbar -mb-px pt-1 text-sm font-medium border-t border-slate-100">
+          <button onclick="switchTab('tab-plan')" id="btn-tab-plan" class="tab-btn active-tab py-2.5 px-3 border-b-2 font-semibold flex items-center gap-2 text-blue-600 border-blue-600 whitespace-nowrap">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>1. 教案檢視與精緻化</span>
+          </button>
+          <button onclick="switchTab('tab-worksheet')" id="btn-tab-worksheet" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-2 text-slate-500 hover:text-slate-700 border-transparent whitespace-nowrap">
+            <i class="fa-solid fa-file-pen"></i>
+            <span>2. 差異化學習單/作業單</span>
+          </button>
+          <button onclick="switchTab('tab-ppt')" id="btn-tab-ppt" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-2 text-slate-500 hover:text-slate-700 border-transparent whitespace-nowrap">
+            <i class="fa-solid fa-desktop"></i>
+            <span>3. 45分鐘簡報與引導話術</span>
+          </button>
+          <button onclick="switchTab('tab-observation')" id="btn-tab-observation" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-2 text-slate-500 hover:text-slate-700 border-transparent whitespace-nowrap">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>4. 說課與觀課焦點評量</span>
+          </button>
+          <button onclick="switchTab('tab-interactive')" id="btn-tab-interactive" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-2 text-amber-600 hover:text-amber-700 border-transparent whitespace-nowrap bg-amber-50/50 rounded-t-lg">
+            <i class="fa-solid fa-gamepad"></i>
+            <span>5. 策略互動體驗區</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 主體內容 (Tab Contents) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+      <!-- ======================================================== -->
+      <!-- TAB 1: 教案完整檢視與精緻化                              -->
+      <!-- ======================================================== -->
+      <section id="tab-plan" class="tab-content space-y-8">
+        
+        <!-- Hero Header Card -->
+        <div class="bg-gradient-to-br from-blue-900 via-indigo-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6 mb-6">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-full shadow-sm">
+                教案編號 P-2-R
+              </span>
+              <span class="px-3 py-1 bg-white/10 text-blue-200 text-xs rounded-full backdrop-blur-sm">
+                國中英語文領域 × 資源班特教微型教學
+              </span>
+            </div>
+            <div class="text-xs text-blue-200/80 font-mono">
+              教學日期：115.12.4 (五) 第五節 (13:05~13:50) 45分鐘
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-3">
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                《Dream Jobs, Two Sides! 夢想工作，不只一面！》
+              </h2>
+              <p class="text-blue-100 text-sm leading-relaxed">
+                以康軒英語8上第四課〈I Want to Be a YouTuber〉Reading: <span class="text-amber-300 font-semibold">What’s your dream job? (職業玩家)</span> 為文本載體。考量特教資源班學生在英語長篇閱讀中的資訊擷取限制，整合特殊教育閱讀策略—<strong class="text-white bg-white/20 px-2 py-0.5 rounded">Pros and Cons（優缺點分析閱讀策略）</strong>，透過簡化文本引導學生掌握「找訊息、想好壞、做分類」三步驟，強化邏輯思維與生涯決定力。
+              </p>
+            </div>
+
+            <!-- Quick Metadata Cards -->
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10 space-y-3 text-xs">
+              <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                <span class="text-blue-200">實習教學者</span>
+                <span class="font-bold text-white text-sm">簡怡芳 老師</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                <span class="text-blue-200">教學對象</span>
+                <span class="font-bold text-white">英語8年級資源班（4位學生）</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                <span class="text-blue-200">教學類型</span>
+                <span class="font-bold text-amber-300">學習策略融入英語閱讀教學</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-blue-200">融入議題</span>
+                <span class="font-bold text-white">閱讀素養(閱J1) ｜ 生涯規劃(涯J11)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 學生學習條件分析與教室配置 (特殊教育關鍵) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- 學生學習條件分析 (2 cols) -->
+          <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-users-viewfinder text-blue-600"></i>
+                學生個別學習條件與特教需求分析
+              </h3>
+              <span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full font-medium">分組教學模式 (H組 2人 / M組 2人)</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              
+              <!-- H組: 賴生 -->
+              <div class="border border-blue-100 bg-blue-50/40 rounded-xl p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <div class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                    賴○璇（女）
+                  </div>
+                  <span class="px-2 py-0.5 text-xs bg-blue-100 text-blue-700 font-bold rounded">高組 (H) ｜ 聽障輕度</span>
+                </div>
+                <div class="text-xs space-y-1.5 pt-1">
+                  <p class="text-slate-600"><strong class="text-emerald-700">【優勢】</strong>能理解因果關係並作答；上課積極、樂於擔任小幫手，上台口語分享具自信大方的表達力。</p>
+                  <p class="text-slate-600"><strong class="text-amber-700">【需求】</strong>口語表達有時較快或較不清楚，需提醒放慢語速。已配戴助聽器，<span class="bg-amber-100 font-medium px-1">教師說話需面向學生確保看清嘴型</span>，座位安排於離教師最近之第一排。</p>
+                </div>
+              </div>
+
+              <!-- H組: 施生 -->
+              <div class="border border-blue-100 bg-blue-50/40 rounded-xl p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <div class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                    施○萱（女）
+                  </div>
+                  <span class="px-2 py-0.5 text-xs bg-blue-100 text-blue-700 font-bold rounded">高組 (H) ｜ 閱讀障礙</span>
+                </div>
+                <div class="text-xs space-y-1.5 pt-1">
+                  <p class="text-slate-600"><strong class="text-emerald-700">【優勢】</strong>短文閱讀速度快；能清楚理解句子之間的因果與邏輯關係，並回答相關問題。</p>
+                  <p class="text-slate-600"><strong class="text-amber-700">【需求】</strong>在全班面前口頭分享容易緊張焦虑，<span class="bg-amber-100 font-medium px-1">教學時引導先寫下關鍵字筆記</span>，再依筆記上台分享，減輕工作記憶負擔。</p>
+                </div>
+              </div>
+
+              <!-- M組: 徐生 -->
+              <div class="border border-purple-100 bg-purple-50/40 rounded-xl p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <div class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-purple-600"></span>
+                    徐○瑄（女）
+                  </div>
+                  <span class="px-2 py-0.5 text-xs bg-purple-100 text-purple-700 font-bold rounded">中組 (M) ｜ 智障輕度</span>
+                </div>
+                <div class="text-xs space-y-1.5 pt-1">
+                  <p class="text-slate-600"><strong class="text-emerald-700">【優勢】</strong>英語單字發音標準，富有節奏感，可邀請朗讀熟悉之職業單字或主要句型。</p>
+                  <p class="text-slate-600"><strong class="text-amber-700">【需求】</strong>易分心，共讀時<span class="bg-amber-100 font-medium px-1">請其用手指指讀目前句子</span>，穿插簡短問答維持專注；書寫英文字母需提醒加大字體結構與字距空間。</p>
+                </div>
+              </div>
+
+              <!-- M組: 劉生 -->
+              <div class="border border-purple-100 bg-purple-50/40 rounded-xl p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <div class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-purple-600"></span>
+                    劉○硯（女）
+                  </div>
+                  <span class="px-2 py-0.5 text-xs bg-purple-100 text-purple-700 font-bold rounded">中組 (M) ｜ 智障輕度</span>
+                </div>
+                <div class="text-xs space-y-1.5 pt-1">
+                  <p class="text-slate-600"><strong class="text-emerald-700">【優勢】</strong>具備豐富生活經驗與生活感知，樂於主動分享；口語清晰，能協助朗讀課文短句。</p>
+                  <p class="text-slate-600"><strong class="text-amber-700">【需求】</strong>自由發想時容易離題，<span class="bg-amber-100 font-medium px-1">需用簡短關鍵詞提示拉回主軸</span>；當回答與題目無關時，請其先覆誦老師問句再作答。</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 教室物理動線與空間安排 (1 col) -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
+                <i class="fa-solid fa-shapes text-blue-600"></i>
+                教室空間與座位動線安排
+              </h3>
+              <p class="text-xs text-slate-500 mb-4">依聽障生助聽視角、專注力提醒與異質/同質互動配置最佳視線。</p>
+
+              <!-- Seating Diagram -->
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center space-y-3">
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="py-2 bg-slate-800 text-white font-bold text-xs rounded-lg shadow-sm">
+                    <i class="fa-solid fa-tv mr-1 text-sky-400"></i> 大 電 視
+                  </div>
+                  <div class="py-2 bg-slate-200 text-slate-700 font-bold text-xs rounded-lg">
+                    <i class="fa-solid fa-chalkboard mr-1"></i> 白 板
+                  </div>
+                </div>
+
+                <div class="py-2.5 bg-amber-50 border border-amber-200 text-amber-900 font-bold text-xs rounded-lg flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-user-tie text-amber-600"></i>
+                  老師桌 / 教師引導區
+                </div>
+
+                <!-- First Row: 近距離專注與看清唇形 -->
+                <div class="p-2.5 bg-blue-50 border border-blue-200 rounded-lg">
+                  <div class="text-[11px] font-bold text-blue-800 mb-1">【第一排：面向教師、視線無遮蔽】</div>
+                  <div class="inline-block px-3 py-1 bg-blue-600 text-white font-bold text-xs rounded shadow-sm">
+                    賴○璇 (H組・聽障)
+                  </div>
+                  <div class="text-[10px] text-blue-600 mt-1">配戴助聽器・看清教師唇形</div>
+                </div>
+
+                <!-- Second Row: 半弧形座位 -->
+                <div class="grid grid-cols-3 gap-1.5 pt-1">
+                  <div class="p-2 bg-purple-50 border border-purple-200 rounded text-center">
+                    <div class="text-xs font-bold text-purple-900">劉○硯</div>
+                    <div class="text-[10px] text-purple-600 font-semibold">(M組)</div>
+                  </div>
+                  <div class="p-2 bg-blue-50 border border-blue-200 rounded text-center">
+                    <div class="text-xs font-bold text-blue-900">施○萱</div>
+                    <div class="text-[10px] text-blue-600 font-semibold">(H組)</div>
+                  </div>
+                  <div class="p-2 bg-purple-50 border border-purple-200 rounded text-center">
+                    <div class="text-xs font-bold text-purple-900">徐○瑄</div>
+                    <div class="text-[10px] text-purple-600 font-semibold">(M組)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 p-3 bg-emerald-50 rounded-xl border border-emerald-100 text-xs text-emerald-800">
+              <i class="fa-solid fa-check-double text-emerald-600 mr-1"></i>
+              <strong>空間優勢</strong>：座位呈現半弧形包圍教學區，教師能隨時進行肢體走動、個別指讀提醒與指引即時回饋。
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 108課綱對照矩陣 (核心素養、學習表現、學習內容、目標) -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-network-wired text-blue-600"></i>
+              十二年國教 108 課綱與資源班學習目標對照矩陣
+            </h3>
+            <span class="text-xs text-slate-400">英語文領域 + 特殊需求領域（學習策略）</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <!-- 核心素養 -->
+            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-3">
+              <div class="flex items-center gap-2 text-blue-700 font-bold text-sm">
+                <i class="fa-solid fa-compass"></i>
+                核心素養
+              </div>
+              <ul class="text-xs space-y-2 text-slate-600">
+                <li class="bg-white p-2.5 rounded-lg border border-slate-200">
+                  <strong class="text-slate-800 block mb-0.5">英-J-A1</strong>
+                  主動積極態度，運用各種學習與溝通策略，精進英語文學習成效。
+                </li>
+                <li class="bg-white p-2.5 rounded-lg border border-slate-200">
+                  <strong class="text-slate-800 block mb-0.5">英-J-A2</strong>
+                  具系統性理解能力，釐清文本訊息關係進行推論與比較。
+                </li>
+              </ul>
+            </div>
+
+            <!-- 學習表現 -->
+            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-3">
+              <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm">
+                <i class="fa-solid fa-bullseye"></i>
+                學習表現 (Performance)
+              </div>
+              <ul class="text-xs space-y-1.5 text-slate-600">
+                <li class="bg-white p-2 rounded border border-slate-200"><span class="font-mono font-bold text-indigo-600">1-IV-1</span> 聽懂課堂字詞。</li>
+                <li class="bg-white p-2 rounded border border-slate-200"><span class="font-mono font-bold text-indigo-600">3-IV-4</span> 看懂簡易優缺點圖表。</li>
+                <li class="bg-white p-2 rounded border border-slate-200"><span class="font-mono font-bold text-indigo-600">3-IV-14</span> 導引下閱讀掌握重點。</li>
+                <li class="bg-white p-2 rounded border border-slate-200"><span class="font-mono font-bold text-indigo-600">4-IV-4</span> 依提示填寫簡易表格。</li>
+                <li class="bg-white p-2 rounded border border-slate-200"><span class="font-mono font-bold text-indigo-600">9-IV-2</span> 二至三項訊息比較與歸類。</li>
+              </ul>
+            </div>
+
+            <!-- 學習內容 -->
+            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-3">
+              <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+                <i class="fa-solid fa-book-open"></i>
+                學習內容 (Content)
+              </div>
+              <ul class="text-xs space-y-2 text-slate-600">
+                <li class="bg-white p-2.5 rounded-lg border border-slate-200">
+                  <strong class="text-slate-800 block mb-0.5">Ae-IV-2</strong>
+                  常見的圖表（簡易的 Pros and Cons 優缺點分析表）。
+                </li>
+                <li class="bg-white p-2.5 rounded-lg border border-slate-200">
+                  <strong class="text-slate-800 block mb-0.5">D-IV-2</strong>
+                  二至三項訊息的比較、歸類、排序之具體方法與思考途徑。
+                </li>
+                <li class="bg-white p-2.5 rounded-lg border border-slate-200">
+                  <strong class="text-slate-800 block mb-0.5">議題融入</strong>
+                  閱J1 (多元閱讀策略)、涯J11 (生涯決定因素分析)。
+                </li>
+              </ul>
+            </div>
+
+            <!-- 具體學習目標 -->
+            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-3">
+              <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm">
+                <i class="fa-solid fa-flag-checkered"></i>
+                具體學習目標 (Objectives)
+              </div>
+              <ul class="text-xs space-y-1.5 text-slate-600">
+                <li class="bg-white p-2 rounded border border-slate-200">1. 能辨別生活情境中的優點(Pros)與缺點(Cons)。</li>
+                <li class="bg-white p-2 rounded border border-slate-200">2. 能認讀、聽懂並唸出 Pros 與 Cons。</li>
+                <li class="bg-white p-2 rounded border border-slate-200">3. 依「找訊息、想好壞、做分類」三步驟歸類短文訊息。</li>
+                <li class="bg-white p-2 rounded border border-slate-200">4. 從電競玩家優缺點評估自我職業適配度。</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 45分鐘完整教學歷程與差異化引導 (精緻化版本) -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-stopwatch text-blue-600"></i>
+                45分鐘完整教學流程、師生提問話術與差異化評量表
+              </h3>
+              <p class="text-xs text-slate-500 mt-1">包含各階段細部時間配當、教學鷹架策略、教師引導逐字語與個別化評量標準</p>
+            </div>
+            <span class="text-xs font-mono bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-bold">總計: 45 Mins</span>
+          </div>
+
+          <!-- Step 1: Warm up -->
+          <div class="border-l-4 border-amber-500 pl-4 py-1 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-amber-100 text-amber-800 font-bold text-xs rounded">階段一</span>
+                <h4 class="font-bold text-slate-900">Warm up 暖身引起動機：What's your dream job?</h4>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                <span class="font-semibold text-slate-500"><i class="fa-regular fa-clock"></i> 5 mins</span>
+                <span class="bg-slate-100 px-2 py-0.5 rounded text-slate-600">口頭評量</span>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+              <div class="lg:col-span-2 space-y-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <p class="font-semibold text-slate-800">【教學活動與師生互動】</p>
+                <p class="text-slate-600">1. 教師提問：<em>"What’s your dream job?"</em> 請學生運用句型 <strong>"I want to be a/an..."</strong> 分享未來想從事的工作。</p>
+                <p class="text-slate-600">2. 進一步追問以引發雙向思維：<em>「你對這份工作了解多少？你覺得這份工作有什麼好處？又可能遇到什麼辛苦或缺點？」</em></p>
+                <p class="text-slate-600">3. <strong>引起動機引導語</strong>：「除了憑感覺或經驗，我們還可以透過閱讀文章了解更多！但如果文章很多字，我們要怎麼快又準地找出它的優點與缺點呢？這就是今天我們要學的超能力—<strong>Pros and Cons 閱讀策略</strong>！」</p>
+              </div>
+
+              <div class="space-y-2 bg-amber-50/60 p-3.5 rounded-xl border border-amber-200">
+                <p class="font-semibold text-amber-900">【差異化指導與評量標準】</p>
+                <p class="text-slate-700"><strong>H組（賴、施）：</strong>能獨立使用 <em>"I want to be a/an..."</em> 完整說出夢想職業，並說出至少1個好處與1個挑戰。</p>
+                <p class="text-slate-700"><strong>M組（徐、劉）：</strong>教師提供字卡或圖片提示，能說出 <em>"I want to be..."</em> 加上單字，並透過引導說出喜歡這份工作的原因。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Pre-task -->
+          <div class="border-l-4 border-blue-500 pl-4 py-1 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-blue-100 text-blue-800 font-bold text-xs rounded">階段二</span>
+                <h4 class="font-bold text-slate-900">Pre-task 概念建立：認識 Pros and Cons 與三步驟口訣</h4>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                <span class="font-semibold text-slate-500"><i class="fa-regular fa-clock"></i> 8 mins</span>
+                <span class="bg-slate-100 px-2 py-0.5 rounded text-slate-600">口頭評量 / 認讀評量</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+              <div class="lg:col-span-2 space-y-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <p class="font-semibold text-slate-800">【教學活動與師生互動】</p>
+                <p class="text-slate-600">1. <strong>字詞認讀與概念</strong>：介紹 <span class="text-emerald-700 font-bold">Pros（優點/好處，綠色讚符號）</span> 與 <span class="text-rose-700 font-bold">Cons（缺點/挑戰，紅色警示符號）</span>。說明一件事情常有正反兩面。</p>
+                <p class="text-slate-600">2. <strong>生活情境判斷</strong>：教師以「天天吃麥當勞」、「當明星」等生動例子提問：「這是好處還是壞處？為什麼？」引導學生歸類至 Pros 或 Cons 欄位。</p>
+                <p class="text-slate-600">3. <strong>核心策略三步驟口訣</strong>（搭配簡報與肢體動作）：
+                  <span class="block mt-1 font-bold text-blue-700 bg-blue-100/60 p-2 rounded">
+                    ① 找訊息（放大鏡比出找線索） $\rightarrow$ ② 想好壞（手指腦袋想一想） $\rightarrow$ ③ 做分類（放進表格 Pro 或 Con）
+                  </span>
+                </p>
+              </div>
+
+              <div class="space-y-2 bg-blue-50/60 p-3.5 rounded-xl border border-blue-200">
+                <p class="font-semibold text-blue-900">【差異化指導與評量標準】</p>
+                <p class="text-slate-700"><strong>H組：</strong>能正確認讀 Pros / Cons，並能自行舉出1個生活例子且清楚說明判斷理由。</p>
+                <p class="text-slate-700"><strong>M組：</strong>能正確跟讀 Pros / Cons，在教師提問下指出生活情境是屬於好處（Pro）或壞處（Con）。</p>
+                <p class="text-slate-600 text-[11px]"><i class="fa-solid fa-lightbulb text-amber-500"></i> 特教提示：請徐生以手指字卡、劉生覆誦指令加強固化記憶。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Main task -->
+          <div class="border-l-4 border-indigo-600 pl-4 py-1 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-indigo-100 text-indigo-800 font-bold text-xs rounded">階段三</span>
+                <h4 class="font-bold text-slate-900">Main task 核心任務：文本閱讀與三步驟實作操作 (I Do $\rightarrow$ We Do $\rightarrow$ You Do)</h4>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                <span class="font-semibold text-slate-500"><i class="fa-regular fa-clock"></i> 20 mins</span>
+                <span class="bg-slate-100 px-2 py-0.5 rounded text-slate-600">實作評量 / 學習單檢核</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+              <div class="lg:col-span-2 space-y-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <div class="space-y-1">
+                  <strong class="text-indigo-800">1. 發下學習單與文本朗讀 (3 mins)：</strong>
+                  <p class="text-slate-600">發下 Pros and Cons 學習單（內含〈職業玩家〉改編中文短文）。請劉生與徐生接力朗讀句子，維持課堂專注度。</p>
+                </div>
+                <div class="space-y-1">
+                  <strong class="text-indigo-800">2. 教師示範 (I Do) (5 mins)：</strong>
+                  <p class="text-slate-600">以「第一，與不同玩家對抗非常刺激，能結交新朋友」為例。示範：<strong>找訊息</strong>（文章第幾句畫底線） $\rightarrow$ <strong>想好壞</strong>（刺激、交朋友是令人開心的好處） $\rightarrow$ <strong>做分類</strong>（寫在 Pros 欄位）。</p>
+                </div>
+                <div class="space-y-1">
+                  <strong class="text-indigo-800">3. 引導練習 (We Do) (5 mins)：</strong>
+                  <p class="text-slate-600">提問：「文章中提到職業玩家會遇到什麼困難？」引導學生指出「沒有時間陪伴家人朋友，因為必須大量訓練」。師生共同討論此為 Cons 並填寫。</p>
+                </div>
+                <div class="space-y-1">
+                  <strong class="text-indigo-800">4. 獨立操作 (You Do) (7 mins)：</strong>
+                  <p class="text-slate-600">學生獨立閱讀剩餘句子（如「賺進大筆財富」、「健康問題、時常熬夜」），運用三步驟填寫未完成的格子。教師進行個別巡堂輔導。</p>
+                </div>
+              </div>
+
+              <div class="space-y-2 bg-indigo-50/60 p-3.5 rounded-xl border border-indigo-200">
+                <p class="font-semibold text-indigo-900">【差異化指導與評量標準】</p>
+                <p class="text-slate-700"><strong>H組（賴、施）：</strong>能獨立從短文中擷取關鍵字句，判斷屬性並用精簡文字填入 Pros/Cons 表格（達成率 $\ge 80\%$）。</p>
+                <p class="text-slate-700"><strong>M組（徐、劉）：</strong>提供有「螢光關鍵字提示」的微鷹架文本，在口頭提問引導下，能指出句子並填寫關鍵字（達成率 $\ge 60\%$）。</p>
+                <p class="text-slate-600 text-[11px]"><i class="fa-solid fa-pen-nib text-indigo-500"></i> 書寫輔導：特別提醒徐生放大字體，施生以關鍵字書寫不求冗長。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Post-task -->
+          <div class="border-l-4 border-emerald-500 pl-4 py-1 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 font-bold text-xs rounded">階段四</span>
+                <h4 class="font-bold text-slate-900">Post-task 統整與生涯反思：我想成為職業玩家嗎？</h4>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                <span class="font-semibold text-slate-500"><i class="fa-regular fa-clock"></i> 8 mins</span>
+                <span class="bg-slate-100 px-2 py-0.5 rounded text-slate-600">表達評量 / 價值澄清</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+              <div class="lg:col-span-2 space-y-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <p class="font-semibold text-slate-800">【教學活動與師生互動】</p>
+                <p class="text-slate-600">1. <strong>多媒體情境佐證</strong>：播放新聞影片《每天訓練9小時 電競選手幕後生活大公開》(1分40秒)，印證文本中的 Pros 與 Cons。</p>
+                <p class="text-slate-600">2. <strong>深度提問引導</strong>：<em>「看完了文章跟真實影片，你覺得職業玩家的好處比較吸引你，還是健康與時間的代價更讓你卻步？」</em></p>
+                <p class="text-slate-600">3. <strong>生涯抉擇句型表達</strong>：完成學習單反思句型：<strong>「我（想／不想）成為職業玩家，因為＿＿＿＿＿＿。」</strong></p>
+                <p class="text-slate-600">4. <strong>教師總結關鍵價值觀</strong>：每個人在意的 Pros 與 Cons 都不同，沒有標準答案，重要的是能運用證據做出理性的生涯選擇！</p>
+              </div>
+
+              <div class="space-y-2 bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200">
+                <p class="font-semibold text-emerald-900">【差異化指導與評量標準】</p>
+                <p class="text-slate-700"><strong>H組：</strong>能依據表格中的至少 1 項理由，完整發表自我抉擇立場（施生可先看筆記後口頭分享；賴生放慢語速分享）。</p>
+                <p class="text-slate-700"><strong>M組：</strong>透過二選一問句與關鍵詞提示，說出想或不想，並點出「因為可以賺錢」或「因為太累會熬夜」等簡短原因。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5: Wrap up -->
+          <div class="border-l-4 border-slate-400 pl-4 py-1 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-slate-200 text-slate-800 font-bold text-xs rounded">階段五</span>
+                <h4 class="font-bold text-slate-900">Wrap up 總結與策略遷移作業：探索我的夢想職業</h4>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                <span class="font-semibold text-slate-500"><i class="fa-regular fa-clock"></i> 4 mins</span>
+                <span class="bg-slate-100 px-2 py-0.5 rounded text-slate-600">口語複誦 / 作業交代</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+              <div class="lg:col-span-2 space-y-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <p class="font-semibold text-slate-800">【教學活動與師生互動】</p>
+                <p class="text-slate-600">1. <strong>複習三步驟</strong>：師生齊聲複誦口訣「找訊息、想好壞、做分類」。</p>
+                <p class="text-slate-600">2. <strong>發放個人化作業單</strong>：依據學生上課前調查的興趣，發放「國中六大類15職群」專屬短文作業單（如寵物美容師、廚師、運動員等）。</p>
+                <p class="text-slate-600">3. <strong>佈題說明</strong>：回家使用今天學到的三步驟，完成夢想職業的 Pros and Cons 分析，下週帶來課堂分享。</p>
+              </div>
+
+              <div class="space-y-2 bg-slate-100 p-3.5 rounded-xl border border-slate-200">
+                <p class="font-semibold text-slate-800">【評量標準與檢核】</p>
+                <p class="text-slate-600">學生皆能正確回答出作業完成的三步驟；M組學生能指認自己作業單上的主題圖案並帶回聯絡簿。</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ======================================================== -->
+      <!-- TAB 2: 差異化學習單 / 作業單設計                         -->
+      <!-- ======================================================== -->
+      <section id="tab-worksheet" class="tab-content hidden space-y-8">
+        
+        <!-- Intro Header -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-1 bg-indigo-50 text-indigo-700 text-xs font-bold rounded-lg border border-indigo-200">
+              特殊需求領域教材設計
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 mt-2">Pros and Cons 閱讀策略課堂學習單 & 課後分組作業單</h3>
+            <p class="text-xs text-slate-500 mt-1">針對 H 組（高結構半開放）與 M 組（視覺提示與填空輔助）進行雙層次差異化鷹架設計</p>
+          </div>
+          
+          <div class="flex items-center gap-2">
+            <button onclick="toggleWorksheetGroup('H')" id="btn-group-h" class="px-4 py-2 bg-blue-600 text-white text-xs font-bold rounded-xl shadow-sm transition-all">
+              檢視 H組 學習單 (賴、施)
+            </button>
+            <button onclick="toggleWorksheetGroup('M')" id="btn-group-m" class="px-4 py-2 bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold rounded-xl transition-all">
+              檢視 M組 學習單 (徐、劉)
+            </button>
+          </div>
+        </div>
+
+        <!-- 課文文本閱讀材料 (Reading Material Card) -->
+        <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-md space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-book-bookmark text-amber-400"></i>
+              <h4 class="font-bold text-base">閱讀文本：康軒英語 8 上 Unit 4 Reading〈What’s your dream job?〉</h4>
+            </div>
+            <span class="text-xs bg-white/10 text-blue-200 px-3 py-1 rounded-full">課本 p.67-70 精簡雙語對照版</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs leading-relaxed">
+            <!-- 英文原文 -->
+            <div class="bg-white/5 p-4 rounded-xl border border-white/10 space-y-2 font-mono">
+              <p class="font-bold text-blue-300 font-sans">【English Text】</p>
+              <p>What is your dream job? Many kids and teenagers want to be professional gamers. It is fun for them because they enjoy playing video games all day. However, this job has two sides.</p>
+              <p>There are many <span class="text-emerald-400 font-bold underline">pros</span> to being a professional gamer. First, playing against different players is very exciting. Professional gamers are always looking for new ways to win, and they learn from each other. They can also make new friends and team up with them. When they become famous, they can sometimes make lots of money.</p>
+              <p>On the other hand, doing this job can cause some <span class="text-rose-400 font-bold underline">cons (problems)</span>. For example, professional gamers do not have much time to spend with family and friends because they must practice a lot. Sadly, some even have health problems because they usually play for hours without stopping, and they often stay up late. Do you want to be a professional gamer? Think again!</p>
+            </div>
+
+            <!-- 中文引導文本 (資源班簡化鷹架) -->
+            <div class="bg-white/5 p-4 rounded-xl border border-white/10 space-y-2">
+              <p class="font-bold text-amber-300">【中文改編文本（課堂實作材料）】</p>
+              <p>你的夢想工作是什麼？很多小孩和青少年想成為<strong>職業玩家（電競選手）</strong>。這對他們來說很有趣，因為他們喜歡整天玩電玩遊戲。然而，這份工作有「兩個面向」。</p>
+              <p>成為職業玩家有許多<strong>好處（Pros）</strong>：第一，與不同的高手對戰非常刺激。玩家總是在尋找獲勝的新方法，並從練習中互相學習。他們還能因此結交新朋友，並一起組隊作戰。當他們成名之後，有時候還可以賺進大筆財富。</p>
+              <p>另一方面，做這份工作也可能帶來一些<strong>缺點與問題（Cons）</strong>：舉例來說，職業玩家沒有太多時間陪伴家人和朋友，因為每天必須接受大量的密集訓練。令人遺憾的是，有些職業玩家甚至出現了健康問題，因為他們通常連續打好幾個小時不休息，而且時常熬夜。你想成為職業玩家嗎？再好好思考一下吧！</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 學習單展示：H組 vs M組 -->
+        <div id="worksheetDisplay" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+          
+          <!-- Sheet Header -->
+          <div class="border-b-2 border-slate-800 pb-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold px-2 py-0.5 bg-blue-600 text-white rounded">英語學習策略學習單</span>
+                <span id="sheetBadge" class="text-xs font-bold px-2 py-0.5 bg-blue-100 text-blue-800 rounded">H組 (高結構自主版)</span>
+              </div>
+              <h2 class="text-xl font-black text-slate-900 mt-1">Dream Jobs, Two Sides! 職業玩家優缺點分析</h2>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-medium text-slate-600">
+              <span>班級：8年級資源班</span>
+              <span>姓名：＿＿＿＿＿＿</span>
+              <span>座號：＿＿</span>
+            </div>
+          </div>
+
+          <!-- Strategy Formula Reminder -->
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-2 text-xs text-amber-900">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-lightbulb text-amber-600 text-base"></i>
+              <span><strong>閱讀策略三步驟：</strong> ① <strong>找訊息</strong>（畫底線） $\rightarrow$ ② <strong>想好壞</strong>（好處或問題？） $\rightarrow$ ③ <strong>做分類</strong>（填入 Pros 或 Cons 表格）</span>
+            </div>
+            <span class="font-bold text-amber-700 hidden sm:inline">Pros = 優點 👍 ｜ Cons = 缺點 ⚠️</span>
+          </div>
+
+          <!-- 表格主體：Pros and Cons Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse border border-slate-300">
+              <thead>
+                <tr class="bg-slate-100 text-slate-800 text-center font-bold">
+                  <th class="border border-slate-300 p-3 w-1/2 bg-emerald-50 text-emerald-900">
+                    <div class="text-sm flex items-center justify-center gap-1.5">
+                      <i class="fa-solid fa-thumbs-up text-emerald-600"></i>
+                      <span>Pros（優點／好處）</span>
+                    </div>
+                    <span class="text-[11px] font-normal text-emerald-700">這份工作吸引人、帶來收穫的地方</span>
+                  </th>
+                  <th class="border border-slate-300 p-3 w-1/2 bg-rose-50 text-rose-900">
+                    <div class="text-sm flex items-center justify-center gap-1.5">
+                      <i class="fa-solid fa-triangle-exclamation text-rose-600"></i>
+                      <span>Cons（缺點／挑戰）</span>
+                    </div>
+                    <span class="text-[11px] font-normal text-rose-700">這份工作辛苦、可能遇到的困難與問題</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="worksheetTableBody" class="divide-y divide-slate-200 text-slate-700">
+                <!-- Dynamically rendered based on H or M tab -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 反思與生涯決定題 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4 text-xs">
+            <div class="font-bold text-slate-900 flex items-center gap-2 text-sm">
+              <i class="fa-solid fa-comment-dots text-blue-600"></i>
+              我的想法與生涯決定 (My Reflection)
+            </div>
+
+            <div id="reflectionContent" class="space-y-3">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Teacher Assessment Box -->
+          <div class="border-t border-slate-200 pt-4 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
+            <div>
+              <strong>教師評量回饋：</strong>
+              <span class="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-700 ml-1">完成度：□ 5(優) □ 4(良) □ 3(尚可)</span>
+              <span class="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-700 ml-1">協助層次：□ 獨立完成(ˇ) □ 提示完成(Δ)</span>
+            </div>
+            <div>
+              <strong>指導評語：</strong>＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 課後分組作業單：六大類15職群延伸 (Career Homework Sheets) -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-briefcase text-blue-600"></i>
+                課後策略遷移作業單：國中六大類 15 職群「我的夢想職業 Pros & Cons」
+              </h3>
+              <p class="text-xs text-slate-500 mt-1">配合學生課前志願調查，提供對應職業之短篇閱讀，檢核學生是否能將閱讀策略遷移至新情境</p>
+            </div>
+            <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-full">生涯規劃議題融入</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2 hover:border-blue-400 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-blue-700">【家政與餐旅群】廚師 / 甜點師</span>
+                <span class="text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-semibold">施生客製單</span>
+              </div>
+              <p class="text-slate-600 line-clamp-2">「烘焙出香氣十足的蛋糕讓人感到幸福（Pro），但長時間站立與高溫廚房容易造成職業傷害（Con）...」</p>
+              <div class="text-[11px] text-slate-500 flex justify-between pt-1 border-t border-slate-200">
+                <span>任務：找出2個Pros與2個Cons</span>
+                <span class="text-blue-600 font-bold">查看樣張</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2 hover:border-blue-400 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-purple-700">【農業與生態群】寵物美容師 / 獸醫助理</span>
+                <span class="text-[10px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-semibold">賴生客製單</span>
+              </div>
+              <p class="text-slate-600 line-clamp-2">「能每天與可愛毛小孩互動很有成就感（Pro），但遇到緊張具攻擊性的寵物可能被咬傷（Con）...」</p>
+              <div class="text-[11px] text-slate-500 flex justify-between pt-1 border-t border-slate-200">
+                <span>任務：找出2個Pros與2個Cons</span>
+                <span class="text-purple-600 font-bold">查看樣張</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2 hover:border-blue-400 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-amber-700">【藝術與影視群】YouTuber / 影音創作者</span>
+                <span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-semibold">徐生/劉生客製單</span>
+              </div>
+              <p class="text-slate-600 line-clamp-2">「可以拍自己喜歡的影片自由創作（Pro），但常要熬夜剪片且收入不穩定（Con）...」</p>
+              <div class="text-[11px] text-slate-500 flex justify-between pt-1 border-t border-slate-200">
+                <span>任務：圖文配對找出1個Pro與1個Con</span>
+                <span class="text-amber-600 font-bold">查看樣張</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ======================================================== -->
+      <!-- TAB 3: 45分鐘教學簡報 (PPT) 規劃與教師逐字引導話術        -->
+      <!-- ======================================================== -->
+      <section id="tab-ppt" class="tab-content hidden space-y-8">
+        
+        <!-- PPT Controller and Deck Preview -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 bg-blue-100 text-blue-800 text-xs font-bold rounded-full">課堂實境簡報</span>
+                <span class="text-xs text-slate-400">總計 14 頁 完整動態流程</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mt-1">45分鐘教學簡報逐頁大綱、視覺圖卡與教師逐字引導話術</h3>
+            </div>
+            
+            <!-- Slide Navigation Buttons -->
+            <div class="flex items-center gap-2">
+              <button onclick="prevSlide()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">
+                <i class="fa-solid fa-chevron-left mr-1"></i> 上一頁
+              </button>
+              <span id="slideIndicator" class="font-mono text-xs font-bold px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg">
+                Slide 1 / 14
+              </span>
+              <button onclick="nextSlide()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">
+                下一頁 <i class="fa-solid fa-chevron-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Slide Visual Stage -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Slide Screen Simulator (8 cols) -->
+            <div class="lg:col-span-8 bg-slate-900 rounded-2xl p-6 sm:p-8 text-white aspect-[16/10] flex flex-col justify-between relative shadow-2xl overflow-hidden border border-slate-800">
+              
+              <!-- Top bar in slide -->
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                  <span class="ml-2 font-mono text-[11px] text-slate-400" id="slideStageTag">Stage 1: Warm up</span>
+                </div>
+                <span class="font-sans font-medium text-slate-400 text-[11px]">8年級英語資源班 ｜ 簡怡芳 老師</span>
+              </div>
+
+              <!-- Main Slide Screen Content (Rendered by JS) -->
+              <div id="slideContent" class="my-auto py-4">
+                <!-- Injected via updateSlide() -->
+              </div>
+
+              <!-- Slide Footer -->
+              <div class="flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-800 pt-3">
+                <span>Unit 4 Reading: Dream Jobs, Two Sides!</span>
+                <span id="slidePageNum">P. 1</span>
+              </div>
+            </div>
+
+            <!-- Slide Notes & Teacher Script (4 cols) -->
+            <div class="lg:col-span-4 bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <i class="fa-solid fa-headset text-blue-600"></i> 教師逐字話術與操作提示
+                </span>
+                <span id="slideTimeEst" class="text-xs font-mono font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                  約 3 mins
+                </span>
+              </div>
+
+              <!-- Teacher Script text -->
+              <div class="space-y-3 text-xs leading-relaxed">
+                <div>
+                  <strong class="text-blue-900 block mb-1">【教師引導逐字語（Script）】</strong>
+                  <p id="scriptText" class="text-slate-600 bg-white p-3 rounded-xl border border-slate-200 italic">
+                    載入中...
+                  </p>
+                </div>
+
+                <div>
+                  <strong class="text-emerald-900 block mb-1">【學生預期反應與互動（Interaction）】</strong>
+                  <p id="expectedStudentReaction" class="text-slate-600 bg-white p-3 rounded-xl border border-slate-200">
+                    載入中...
+                  </p>
+                </div>
+
+                <div>
+                  <strong class="text-amber-900 block mb-1">【特教差異化輔導提醒（Special Tips）】</strong>
+                  <p id="specialEdPrompt" class="text-slate-600 bg-amber-50/70 p-3 rounded-xl border border-amber-200 text-[11px]">
+                    載入中...
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Slide Thumbnails Grid -->
+          <div class="border-t border-slate-100 pt-4">
+            <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">簡報頁面快速跳轉目錄</h4>
+            <div id="thumbGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ======================================================== -->
+      <!-- TAB 4: 說課與觀課焦點評量資料                            -->
+      <!-- ======================================================== -->
+      <section id="tab-observation" class="tab-content hidden space-y-8">
+        
+        <!-- Header -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-lg border border-amber-200">
+              公開授課與實習檢定專用
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 mt-2">說課綱要、四大教學亮點與觀課焦點觀察檢核表</h3>
+            <p class="text-xs text-slate-500 mt-1">供指導教授、實習輔導教師及觀課夥伴教師於課前、課中與課後進行專業回饋</p>
+          </div>
+          <button onclick="window.print()" class="px-3.5 py-2 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-download"></i>
+            匯出說課與觀課表
+          </button>
+        </div>
+
+        <!-- 10分鐘說課大綱 (Pre-lesson Briefing) -->
+        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200/80 rounded-2xl p-6 space-y-6">
+          <div class="flex items-center justify-between border-b border-blue-200 pb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-sm">
+                <i class="fa-solid fa-microphone-lines"></i>
+              </div>
+              <h4 class="font-bold text-base text-blue-950">10 分鐘實習說課綱要 (Pre-lesson Briefing)</h4>
+            </div>
+            <span class="text-xs font-bold text-blue-700 bg-white px-3 py-1 rounded-full border border-blue-200">簡報時長：8~10 mins</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+            
+            <div class="bg-white p-4 rounded-xl border border-blue-100 shadow-sm space-y-2">
+              <span class="font-bold text-blue-700 block">1. 學生起點行為與特需評估</span>
+              <p class="text-slate-600 leading-relaxed">
+                本班為8年級資源班4名學生。H組（聽障賴生、閱障施生）具邏輯推理力但需支持工作記憶與語速；M組（智障徐生、劉生）專注力短暫需指讀與結構化問答。
+              </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-blue-100 shadow-sm space-y-2">
+              <span class="font-bold text-blue-700 block">2. 教材轉化與核心策略</span>
+              <p class="text-slate-600 leading-relaxed">
+                將康軒課本英語長文轉化為精簡雙語對照，降低認知負載；以 Pros and Cons 策略為本，淬鍊出「找訊息、想好壞、做分類」實作口訣。
+              </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-blue-100 shadow-sm space-y-2">
+              <span class="font-bold text-blue-700 block">3. 漸進釋放教學責任 (GRR)</span>
+              <p class="text-slate-600 leading-relaxed">
+                落實 <em>I Do (教師示範) $\rightarrow$ We Do (師生引導) $\rightarrow$ You Do (學生獨立)</em>，讓各能力組別學生在鷹架逐步淡出中獲得成功經驗。
+              </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-blue-100 shadow-sm space-y-2">
+              <span class="font-bold text-blue-700 block">4. 生涯連結與核心素養</span>
+              <p class="text-slate-600 leading-relaxed">
+                跳脫死記單字，連結電競熱門議題與真實新聞影片，引導學生客觀分析職業好處與成本代價，落實素養導向生涯決定（涯J11）。
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 四大教學創新與實習亮點 (Four Highlights) -->
+        <div class="space-y-4">
+          <h4 class="font-bold text-base text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-star text-amber-500"></i>
+            本課教學四大核心創新與亮點 (Instructional Highlights)
+          </h4>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            
+            <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2 flex gap-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex-shrink-0 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-universal-access"></i>
+              </div>
+              <div class="space-y-1">
+                <h5 class="font-bold text-slate-900 text-sm">亮點一：特教精準差異化與無障礙支持</h5>
+                <p class="text-slate-600 leading-relaxed">
+                  座位配置正對聽障學生視線，兼顧看嘴唇與助聽器收音；針對閱障施生提供關鍵字筆記鷹架；針對智障生設計圖文配對與手指指讀，全面落實個別化教學計畫（IEP）目標。
+                </p>
+              </div>
+            </div>
+
+            <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2 flex gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex-shrink-0 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <div class="space-y-1">
+                <h5 class="font-bold text-slate-900 text-sm">亮點二：認知策略具象化（三步驟口訣 + 肢體動作）</h5>
+                <p class="text-slate-600 leading-relaxed">
+                  將抽象的資訊組織與推論過程，轉化為「找訊息（放大鏡）、想好壞（指腦袋）、做分類（收進表）」三動詞口訣，讓資源班學生能透過外顯化語言操作思維歷程。
+                </p>
+              </div>
+            </div>
+
+            <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2 flex gap-4">
+              <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex-shrink-0 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </div>
+              <div class="space-y-1">
+                <h5 class="font-bold text-slate-900 text-sm">亮點三：批判思考與生涯價值澄清</h5>
+                <p class="text-slate-600 leading-relaxed">
+                  打破「打電玩就是好玩」的單一幻想，引導學生對照賺大錢 vs 熬夜傷身與失去家庭時間的代價；播放真實電競選手訪談，提供真實情境佐證，激發理性批判思考。
+                </p>
+              </div>
+            </div>
+
+            <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2 flex gap-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex-shrink-0 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-arrow-up-right-dots"></i>
+              </div>
+              <div class="space-y-1">
+                <h5 class="font-bold text-slate-900 text-sm">亮點四：策略向外遷移至 15 職群作業</h5>
+                <p class="text-slate-600 leading-relaxed">
+                  課堂學習不僅止於單一文本，Wrap-up 階段發放學生感興趣的多元職群閱讀作業單，引導學生將課堂習得的 Pros & Cons 策略遷移到日常生活與自主探索中。
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 觀課觀察焦點檢核表 (Observation Checklist) -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h4 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-blue-600"></i>
+                實習公開授課 觀課觀察焦點檢核表 (Observation Matrix)
+              </h4>
+              <p class="text-xs text-slate-500 mt-0.5">敬請觀課教師針對四大維度給予即時觀察與具體質性回饋</p>
+            </div>
+            <span class="text-xs text-slate-400 font-mono">觀課教師：＿＿＿＿＿＿</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse border border-slate-200">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 font-bold">
+                  <th class="border border-slate-200 p-2.5 text-left w-36">觀察維度</th>
+                  <th class="border border-slate-200 p-2.5 text-left">具體觀察焦點與指標</th>
+                  <th class="border border-slate-200 p-2.5 text-center w-28">檢核情形</th>
+                  <th class="border border-slate-200 p-2.5 text-left w-48">質性回饋與具體事證</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-600">
+                <tr>
+                  <td class="p-3 font-bold text-slate-900 bg-slate-50 border border-slate-200">
+                    一、教學目標與策略引導
+                  </td>
+                  <td class="p-3 border border-slate-200 space-y-1">
+                    <p>1. 教師能否清晰示範 Pros/Cons 策略三步驟（找訊息、想好壞、做分類）？</p>
+                    <p>2. 是否落實漸進釋放責任（教師示範 $\rightarrow$ 提問引導 $\rightarrow$ 獨立實作）？</p>
+                  </td>
+                  <td class="p-3 border border-slate-200 text-center font-semibold text-emerald-700">
+                    □ 充分達成<br>□ 部分達成<br>□ 尚待改進
+                  </td>
+                  <td class="p-3 border border-slate-200 text-slate-400">
+                    記錄學生複誦口訣與操作流暢度...
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="p-3 font-bold text-slate-900 bg-slate-50 border border-slate-200">
+                    二、特需差異化與輔導支持
+                  </td>
+                  <td class="p-3 border border-slate-200 space-y-1">
+                    <p>1. 教師說話時是否面向聽障賴生、語速適中並保留充分作答時間？</p>
+                    <p>2. 是否即時引導閱障施生先以筆記輔助口語發表？</p>
+                    <p>3. 是否針對智障徐生、劉生提供指讀、關鍵字提示與即時拉回離題？</p>
+                  </td>
+                  <td class="p-3 border border-slate-200 text-center font-semibold text-emerald-700">
+                    □ 充分達成<br>□ 部分達成<br>□ 尚待改進
+                  </td>
+                  <td class="p-3 border border-slate-200 text-slate-400">
+                    記錄各特殊生回應與個別支持落實情形...
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="p-3 font-bold text-slate-900 bg-slate-50 border border-slate-200">
+                    三、班級經營與師生互動
+                  </td>
+                  <td class="p-3 border border-slate-200 space-y-1">
+                    <p>1. 師生互動是否熱絡、氣氛溫暖包容，鼓勵學生不畏犯錯？</p>
+                    <p>2. 座位動線走動是否順暢，能否照顧到每一位學生的書寫狀況？</p>
+                  </td>
+                  <td class="p-3 border border-slate-200 text-center font-semibold text-emerald-700">
+                    □ 充分達成<br>□ 部分達成<br>□ 尚待改進
+                  </td>
+                  <td class="p-3 border border-slate-200 text-slate-400">
+                    記錄巡堂頻率與正向回饋頻率...
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="p-3 font-bold text-slate-900 bg-slate-50 border border-slate-200">
+                    四、評量多元與學習成效
+                  </td>
+                  <td class="p-3 border border-slate-200 space-y-1">
+                    <p>1. 學生能否完成學習單對應組別之欄位要求（H組 $\ge 80\%$；M組 $\ge 60\%$）？</p>
+                    <p>2. 學生在 Post-task 是否能根據文章客觀資訊表達自我生涯決定？</p>
+                  </td>
+                  <td class="p-3 border border-slate-200 text-center font-semibold text-emerald-700">
+                    □ 充分達成<br>□ 部分達成<br>□ 尚待改進
+                  </td>
+                  <td class="p-3 border border-slate-200 text-slate-400">
+                    記錄學習單收回與成果質性觀察...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ======================================================== -->
+      <!-- TAB 5: 閱讀策略互動體驗區 (Interactive Widget)           -->
+      <!-- ======================================================== -->
+      <section id="tab-interactive" class="tab-content hidden space-y-8">
+        
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white rounded-2xl p-6 shadow-lg flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-0.5 bg-white/20 text-white text-xs font-bold rounded-full">
+              線上動態體驗
+            </span>
+            <h3 class="text-2xl font-black mt-2">Pros & Cons 策略三步驟 線上互動模擬器</h3>
+            <p class="text-xs text-amber-100 mt-1">
+              歡迎觀課教授與老師親自體驗：點選文本句子進行「① 找訊息 $\rightarrow$ ② 想好壞 $\rightarrow$ ③ 做分類」！
+            </p>
+          </div>
+          <button onclick="resetGame()" class="px-4 py-2 bg-white text-amber-800 font-bold rounded-xl text-xs hover:bg-amber-50 transition-colors shadow">
+            <i class="fa-solid fa-rotate-right mr-1"></i> 重新體驗
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Sentence Cards to Classify (7 cols) -->
+          <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <span class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass text-blue-600"></i>
+                步驟一 & 二：點選卡片中的句子，判斷是 Pro 還是 Con
+              </span>
+              <span id="gameScore" class="text-xs font-mono font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">
+                進度：0 / 5
+              </span>
+            </div>
+
+            <div id="gameCardsContainer" class="space-y-3">
+              <!-- Dynamically populated by JS -->
+            </div>
+          </div>
+
+          <!-- Target Drop/Sort Columns (5 cols) -->
+          <div class="lg:col-span-5 space-y-4">
+            
+            <!-- Pros Container -->
+            <div class="bg-emerald-50/60 rounded-2xl p-5 border border-emerald-200 shadow-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-emerald-200 pb-2">
+                <div class="flex items-center gap-2 text-emerald-900 font-bold text-sm">
+                  <i class="fa-solid fa-thumbs-up text-emerald-600"></i>
+                  <span>Pros（好處／優點）</span>
+                </div>
+                <span id="prosCount" class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">0 則</span>
+              </div>
+              <div id="prosDropZone" class="min-h-[140px] space-y-2 text-xs">
+                <p class="text-slate-400 text-center py-8">點選左方卡片的「歸類至 Pros 👍」</p>
+              </div>
+            </div>
+
+            <!-- Cons Container -->
+            <div class="bg-rose-50/60 rounded-2xl p-5 border border-rose-200 shadow-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-rose-200 pb-2">
+                <div class="flex items-center gap-2 text-rose-900 font-bold text-sm">
+                  <i class="fa-solid fa-triangle-exclamation text-rose-600"></i>
+                  <span>Cons（缺點／挑戰）</span>
+                </div>
+                <span id="consCount" class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">0 則</span>
+              </div>
+              <div id="consDropZone" class="min-h-[140px] space-y-2 text-xs">
+                <p class="text-slate-400 text-center py-8">點選左方卡片的「歸類至 Cons ⚠️」</p>
+              </div>
+            </div>
+
+            <!-- Success Celebration Message -->
+            <div id="gameFinishBanner" class="hidden bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-5 rounded-2xl text-center space-y-2 shadow-lg animate-bounce">
+              <div class="text-2xl">🎉 太棒了！分類全數完成！</div>
+              <p class="text-xs text-blue-100">您已完整體驗「找訊息、想好壞、做分類」三步驟！</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400 no-print">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div>
+          國中英語領域實習成果展演 ｜ 實習教師：<strong class="text-slate-700">簡怡芳</strong> 老師
+        </div>
+        <div>
+          康軒英語8上第四課 Reading 閱讀策略融合教學計畫 (教案編號: P-2-R)
+        </div>
+        <div>
+          <button onclick="lockPortal()" class="text-blue-600 hover:underline">安全登出</button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- JAVASCRIPT LOGIC                                         -->
+  <!-- ======================================================== -->
+  <script>
+    // ----------------------------------------------------
+    // 1. Password Protection Logic (Pass: 049)
+    // ----------------------------------------------------
+    const AUTH_KEY = 'intern_portfolio_unlocked_049';
+    const CORRECT_PASS = '049';
+
+    function checkAuthOnLoad() {
+      if (sessionStorage.getItem(AUTH_KEY) === 'true') {
+        unlockPortal();
+      }
+    }
+
+    function handlePasswordSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('passwordInput');
+      const errorDiv = document.getElementById('gateError');
+      const gateCard = document.getElementById('gateCard');
+
+      if (input.value.trim() === CORRECT_PASS) {
+        sessionStorage.setItem(AUTH_KEY, 'true');
+        errorDiv.classList.add('hidden');
+        unlockPortal();
+      } else {
+        errorDiv.classList.remove('hidden');
+        gateCard.classList.add('shake');
+        setTimeout(() => gateCard.classList.remove('shake'), 450);
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('passwordInput');
+      const eye = document.getElementById('pwdEye');
+      if (input.type === 'password') {
+        input.type = 'text';
+        eye.classList.remove('fa-eye');
+        eye.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        eye.classList.remove('fa-eye-slash');
+        eye.classList.add('fa-eye');
+      }
+    }
+
+    function unlockPortal() {
+      const gate = document.getElementById('passwordGate');
+      const main = document.getElementById('mainContent');
+      gate.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => gate.style.display = 'none', 300);
+      main.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function lockPortal() {
+      sessionStorage.removeItem(AUTH_KEY);
+      location.reload();
+    }
+
+    // ----------------------------------------------------
+    // 2. Tab Navigation Logic
+    // ----------------------------------------------------
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active-tab', 'text-blue-600', 'border-blue-600');
+        btn.classList.add('text-slate-500', 'border-transparent');
+      });
+
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('active-tab', 'text-blue-600', 'border-blue-600');
+        activeBtn.classList.remove('text-slate-500', 'border-transparent');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ----------------------------------------------------
+    // 3. Worksheet Group Switcher (H vs M)
+    // ----------------------------------------------------
+    let currentGroup = 'H';
+
+    const worksheetData = {
+      H: {
+        badge: 'H組 (賴生、施生：高結構自主書寫版)',
+        rows: [
+          {
+            pro: '<strong>範例：</strong>第一，與不同玩家對戰非常刺激。(First, playing against different players is very exciting.)',
+            con: '<strong>範例：</strong>沒有太多時間陪伴家人與朋友。(Do not have much time with family and friends.)'
+          },
+          {
+            pro: '玩家總是能從練習與對戰中互相學習。(Learn from each other.)',
+            con: '必須接受大量密集訓練。(Must practice a lot.)'
+          },
+          {
+            pro: '能結交新朋友，並與他們組隊作戰。(Make new friends and team up.)',
+            con: '常出現健康問題，因為連續玩好幾小時。(Have health problems / play for hours without stopping.)'
+          },
+          {
+            pro: '成名後有機會賺進大筆財富。(Make lots of money.)',
+            con: '時常需要熬夜。(Often stay up late.)'
+          }
+        ],
+        reflection: `
+          <div class="space-y-3">
+            <p class="text-slate-700 font-semibold">1. 比較優點與缺點：對你來說，職業玩家的「好處」比較吸引你，還是「缺點帶來的代價」更讓你擔心？為什麼？</p>
+            <div class="p-3 bg-white rounded-lg border border-slate-200">
+              <span class="text-slate-500">我的想法：</span>
+              <p class="text-slate-800 font-medium mt-1">我覺得優點比較吸引我，因為可以認識志同道合的朋友，而且只要做好自律時間管理，就可以減少熬夜問題。</p>
+            </div>
+
+            <p class="text-slate-700 font-semibold mt-4">2. 做出你的生涯抉擇（依句型完整回答）：</p>
+            <div class="p-3 bg-white rounded-lg border border-slate-200 text-blue-900 font-medium">
+              我 <span class="bg-blue-100 px-2 py-0.5 rounded font-bold underline">想／不想</span> 成為職業玩家，因為＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿。
+            </div>
+            <p class="text-[11px] text-slate-500 italic">（施生提示：可先將關鍵詞寫在筆記欄，再由筆記念讀分享；賴生提示：放慢語速分享。）</p>
+          </div>
+        `
+      },
+      M: {
+        badge: 'M組 (徐生、劉生：視覺圖文提示與填空輔助版)',
+        rows: [
+          {
+            pro: '👍 <strong>範例：</strong>與不同玩家對戰很【刺激】。',
+            con: '⚠️ <strong>範例：</strong>沒有時間陪伴【家人和朋友】。'
+          },
+          {
+            pro: '👍 可以結交新【朋友】，一起組隊。',
+            con: '⚠️ 每天必須接受大量的【訓練】。'
+          },
+          {
+            pro: '👍 成名後可以賺進大筆【財富／錢】。',
+            con: '⚠️ 容易有【健康】問題，因為時常【熬夜】。'
+          }
+        ],
+        reflection: `
+          <div class="space-y-3">
+            <p class="text-slate-700 font-semibold">1. 圈選好處與壞處：</p>
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="p-3 bg-emerald-50 border border-emerald-300 rounded-lg font-bold text-emerald-800">
+                👍 好處：可以賺錢、可以玩遊戲
+              </div>
+              <div class="p-3 bg-rose-50 border border-rose-300 rounded-lg font-bold text-rose-800">
+                ⚠️ 壞處：會熬夜、眼睛身體會累
+              </div>
+            </div>
+
+            <p class="text-slate-700 font-semibold mt-3">2. 說說看你的選擇（二選一並說出原因）：</p>
+            <div class="p-3 bg-white rounded-lg border border-slate-200 text-purple-900 font-medium">
+              我【 想　／　不想 】成為職業玩家，因為：<br>
+              □ 很好玩，可以賺大錢<br>
+              □ 太辛苦了，我不想熬夜生病
+            </div>
+            <p class="text-[11px] text-slate-500 italic">（徐生提示：請用手指指讀勾選項；劉生提示：老師先問一句，學生重複後回答。）</p>
+          </div>
+        `
+      }
+    };
+
+    function toggleWorksheetGroup(group) {
+      currentGroup = group;
+      const btnH = document.getElementById('btn-group-h');
+      const btnM = document.getElementById('btn-group-m');
+      const badge = document.getElementById('sheetBadge');
+      const tbody = document.getElementById('worksheetTableBody');
+      const refl = document.getElementById('reflectionContent');
+
+      if (group === 'H') {
+        btnH.className = 'px-4 py-2 bg-blue-600 text-white text-xs font-bold rounded-xl shadow-sm transition-all';
+        btnM.className = 'px-4 py-2 bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold rounded-xl transition-all';
+      } else {
+        btnM.className = 'px-4 py-2 bg-purple-600 text-white text-xs font-bold rounded-xl shadow-sm transition-all';
+        btnH.className = 'px-4 py-2 bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold rounded-xl transition-all';
+      }
+
+      badge.textContent = worksheetData[group].badge;
+      badge.className = group === 'H' ? 'text-xs font-bold px-2 py-0.5 bg-blue-100 text-blue-800 rounded' : 'text-xs font-bold px-2 py-0.5 bg-purple-100 text-purple-800 rounded';
+
+      // Render table rows
+      tbody.innerHTML = worksheetData[group].rows.map(row => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3 border border-slate-300 align-top">${row.pro}</td>
+          <td class="p-3 border border-slate-300 align-top">${row.con}</td>
+        </tr>
+      `).join('');
+
+      // Render reflection
+      refl.innerHTML = worksheetData[group].reflection;
+    }
+
+    // ----------------------------------------------------
+    // 4. Slide Deck (PPT) Simulator
+    // ----------------------------------------------------
+    let currentSlide = 0;
+    const slidesData = [
+      {
+        stage: "Stage 1: Warm up (引起動機)",
+        time: "5 mins",
+        title: "Dream Jobs, Two Sides!",
+        subtitle: "夢想工作，不只一面！",
+        screenHtml: `
+          <div class="text-center space-y-4">
+            <span class="inline-block px-3 py-1 bg-amber-400 text-slate-950 font-black text-xs rounded-full uppercase tracking-wider">
+              8年級英語資源班 閱讀策略課程
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Dream Jobs, Two Sides!
+            </h1>
+            <p class="text-lg text-blue-300 font-semibold">夢想工作，不只一面！</p>
+            <div class="pt-4 flex justify-center gap-4 text-xs">
+              <span class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">康軒英語 8上 Unit 4 Reading</span>
+              <span class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">教學者：簡怡芳 老師</span>
+            </div>
+          </div>
+        `,
+        script: "「早安各位同學！大家今天精神都很棒！請大家看大螢幕，今天我們要來聊聊大家最感興趣的話題：你未來長大最想做什麼工作呢？請大家跟著老師一起唸一次：What’s your dream job?」",
+        reaction: "【H組 賴生、施生】主動舉手，大聲回答：I want to be a YouTuber! 或 I want to be a gamer!<br>【M組 徐生、劉生】在老師指著簡報上的圖片時，跟著唸出 gamer、doctor。",
+        tips: "提醒賴生放慢語速；面向全班，確保每位學生都能清楚看見老師的口型與電視螢幕。"
+      },
+      {
+        stage: "Stage 1: Warm up (句型分享)",
+        time: "2 mins",
+        title: "What’s your dream job?",
+        subtitle: "句型練習：I want to be a/an...",
+        screenHtml: `
+          <div class="space-y-4 max-w-xl mx-auto">
+            <div class="bg-blue-600/30 border border-blue-400/40 p-4 rounded-xl text-center">
+              <span class="text-xs text-blue-200">【核心問句】</span>
+              <p class="text-xl font-bold text-white mt-1">What's your dream job?</p>
+            </div>
+            <div class="bg-white/10 border border-white/15 p-4 rounded-xl text-center">
+              <span class="text-xs text-amber-300">【回答句型】</span>
+              <p class="text-2xl font-bold text-amber-300 mt-1">I want to be a / an ________.</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs text-slate-300 pt-2">
+              <div class="bg-slate-800 p-2 rounded">🎮 gamer (電競選手)</div>
+              <div class="bg-slate-800 p-2 rounded">📹 YouTuber (創作者)</div>
+              <div class="bg-slate-800 p-2 rounded">👨‍🍳 chef (廚師)</div>
+            </div>
+          </div>
+        `,
+        script: "「劉生，換你試試看，你想做什麼？你可以指著這個：I want to be a gamer. 很好！大家有沒有發現，每份工作好像都很酷？但這份工作到底有哪些好處？又有哪些大家不知道的辛苦呢？」",
+        reaction: "劉生指出 gamer，並在老師引導下完成句子。徐生也大聲跟著唸一次。",
+        tips: "劉生回答若想分享其他經驗，用手指輕輕指著 gamer 關鍵字拉回主軸。"
+      },
+      {
+        stage: "Stage 2: Pre-task (概念建立)",
+        time: "4 mins",
+        title: "認識 Pros and Cons",
+        subtitle: "好處與缺點，事情都有兩面！",
+        screenHtml: `
+          <div class="grid grid-cols-2 gap-6 items-center">
+            <div class="bg-emerald-950/60 border-2 border-emerald-500/80 p-5 rounded-2xl text-center space-y-2">
+              <div class="text-4xl">👍</div>
+              <h2 class="text-2xl font-black text-emerald-400">Pros</h2>
+              <p class="text-xs text-emerald-200 font-bold">優點／好處</p>
+              <p class="text-[11px] text-slate-300">讓人開心、有收穫、吸引人的地方</p>
+            </div>
+            <div class="bg-rose-950/60 border-2 border-rose-500/80 p-5 rounded-2xl text-center space-y-2">
+              <div class="text-4xl">⚠️</div>
+              <h2 class="text-2xl font-black text-rose-400">Cons</h2>
+              <p class="text-xs text-rose-200 font-bold">缺點／挑戰</p>
+              <p class="text-[11px] text-slate-300">困難、辛苦、可能帶來的問題</p>
+            </div>
+          </div>
+        `,
+        script: "「現在請看大螢幕，這兩個英文字非常重要：綠色這個字叫做 Pros（優點），紅色這個字叫做 Cons（缺點）。就像硬幣有正面跟反面，每份工作也一定同時有 Pros 和 Cons！」",
+        reaction: "全班齊聲唸讀：Pros 是優點、Cons 是缺點。徐生看著綠色比出讚，看著紅色比出警示。",
+        tips: "結合視覺顏色（綠=好、紅=警戒）與手勢，強化特殊生的視覺記憶。"
+      },
+      {
+        stage: "Stage 2: Pre-task (三步驟口訣)",
+        time: "4 mins",
+        title: "閱讀策略三步驟",
+        subtitle: "找訊息 ➔ 想好壞 ➔ 做分類",
+        screenHtml: `
+          <div class="space-y-4">
+            <div class="text-center">
+              <h3 class="text-xl font-bold text-amber-400">閱讀策略神功三步驟口訣</h3>
+              <p class="text-xs text-slate-300">碰到長長的文章，用這三步輕鬆搞定！</p>
+            </div>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="bg-blue-900/50 border border-blue-400 p-4 rounded-xl space-y-1">
+                <div class="text-2xl">🔍</div>
+                <div class="font-bold text-white text-sm">步驟一：找訊息</div>
+                <p class="text-[10px] text-blue-200">閱讀句子，找出重要線索並畫線</p>
+              </div>
+              <div class="bg-indigo-900/50 border border-indigo-400 p-4 rounded-xl space-y-1">
+                <div class="text-2xl">🤔</div>
+                <div class="font-bold text-white text-sm">步驟二：想好壞</div>
+                <p class="text-[10px] text-indigo-200">動腦思考：這是好處(Pro)還是壞處(Con)？</p>
+              </div>
+              <div class="bg-emerald-900/50 border border-emerald-400 p-4 rounded-xl space-y-1">
+                <div class="text-2xl">📋</div>
+                <div class="font-bold text-white text-sm">步驟三：做分類</div>
+                <p class="text-[10px] text-emerald-200">把關鍵字放進 Pros 或 Cons 表格</p>
+              </div>
+            </div>
+          </div>
+        `,
+        script: "「來！大家跟著老師比動作：第一步【找訊息】拿出放大鏡！第二步【想好壞】指著腦袋想一想！第三步【做分類】雙手放進表格裡！我們唸一次：找訊息、想好壞、做分類！」",
+        reaction: "學生跟著做出放大鏡手勢與動作，課堂氣氛活潑專注。",
+        tips: "動覺與口語複誦能大幅幫助輕度智能障礙生加強程序性記憶。"
+      },
+      {
+        stage: "Stage 3: Main task (教師示範 I Do)",
+        time: "5 mins",
+        title: "教師示範：找訊息 ➔ 想好壞 ➔ 做分類",
+        subtitle: "示範文章第一句好處",
+        screenHtml: `
+          <div class="space-y-3">
+            <div class="bg-slate-800 p-3 rounded-lg border-l-4 border-amber-400 text-xs text-slate-200">
+              <span class="text-amber-400 font-bold">【文本線索】</span><br>
+              「第一，與不同玩家對抗非常<span class="bg-emerald-600/80 text-white px-1 font-bold">刺激</span>，他們也能夠因此<span class="bg-emerald-600/80 text-white px-1 font-bold">結交新朋友</span>。」
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-[11px] text-center">
+              <div class="bg-blue-900/40 p-2 rounded border border-blue-400/50">
+                <strong>① 找訊息：</strong><br>畫底線「很刺激、結交新朋友」
+              </div>
+              <div class="bg-indigo-900/40 p-2 rounded border border-indigo-400/50">
+                <strong>② 想好壞：</strong><br>有新朋友、很刺激 $\rightarrow$ 是好處！
+              </div>
+              <div class="bg-emerald-900/40 p-2 rounded border border-emerald-400/50">
+                <strong>③ 做分類：</strong><br>填入 <span class="text-emerald-400 font-bold">Pros 欄位</span>
+              </div>
+            </div>
+          </div>
+        `,
+        script: "「請看老師示範！我在短文裡找到這句話：『與不同玩家對抗很刺激、結交新朋友』。我先畫線（找訊息），接著我想：結交朋友很棒耶（想好壞），所以它是好處，我把它寫在學習單左邊綠色的 Pros 欄位（做分類）。請大家跟著寫上去！」",
+        reaction: "施生迅速在學習單上畫線並記錄；徐生由老師走過去指著學習單格子填寫。",
+        tips: "巡視徐生書寫，提醒字母放大且保持適度行距。"
+      },
+      {
+        stage: "Stage 3: Main task (引導練習 We Do)",
+        time: "5 mins",
+        title: "換你們試試看：找找看缺點！",
+        subtitle: "師生共構：Cons 的尋找與分類",
+        screenHtml: `
+          <div class="space-y-3">
+            <div class="bg-slate-800 p-3 rounded-lg border-l-4 border-rose-500 text-xs text-slate-200">
+              <span class="text-rose-400 font-bold">【挑戰題】文本中提到職業玩家會遇到什麼困難？</span><br>
+              「舉例來說，職業玩家<span class="text-amber-300 font-bold">沒有太多時間跟家人及朋友相處</span>，因為他們必須<span class="text-amber-300 font-bold">接受大量訓練</span>。」
+            </div>
+            <div class="p-3 bg-white/10 rounded-lg text-center text-xs">
+              <span class="text-rose-300 font-bold">這句話是在說好處還是壞處？為什麼？</span>
+            </div>
+          </div>
+        `,
+        script: "「現在輪到大家了！施生，妳在文章第二段找到了什麼困難？對！『沒有時間陪家人朋友』。賴生，妳覺得沒有時間陪家人，是好處還是壞處？為什麼？對，是缺點！那我們要放在哪裡？請大家一起填入 Cons！」",
+        reaction: "施生回答指出句子；賴生清楚回答是壞處，因為會想念家人。",
+        tips: "鼓勵賴生並讚許其表達；給予施生即時肯定，強化參與信心。"
+      },
+      {
+        stage: "Stage 3: Main task (獨立實作 You Do)",
+        time: "7 mins",
+        title: "獨立挑戰時間 (7分鐘)",
+        subtitle: "完成剩餘的 Pros & Cons 分析",
+        screenHtml: `
+          <div class="text-center space-y-4">
+            <div class="inline-block px-4 py-1.5 bg-blue-600 rounded-full font-bold text-sm text-white">
+              <i class="fa-solid fa-pencil mr-1"></i> 請拿出筆，完成你的學習單表格
+            </div>
+            <div class="grid grid-cols-2 gap-4 text-xs text-left max-w-lg mx-auto">
+              <div class="p-3 bg-slate-800 rounded-xl border border-slate-700">
+                <span class="text-amber-300 font-bold">H組 (賴生、施生)：</span>
+                <p class="text-slate-300 mt-1">找出文章中提到的「賺錢」與「健康熬夜問題」，以簡短文字完整填寫。</p>
+              </div>
+              <div class="p-3 bg-slate-800 rounded-xl border border-slate-700">
+                <span class="text-purple-300 font-bold">M組 (徐生、劉生)：</span>
+                <p class="text-slate-300 mt-1">跟著螢光筆畫記的線索，將關鍵字填入有提示的格子中。</p>
+              </div>
+            </div>
+          </div>
+        `,
+        script: "「接下來有7分鐘的挑戰時間，請大家拿出放大鏡，自己找找看還有沒有其他的 Pros 和 Cons！老師會到大家身邊走走，有問題隨時舉手喔！」",
+        reaction: "4位學生專注於學習單作答。教師進行個別化巡堂輔導。",
+        tips: "走動巡視至 M 組身邊，指著關鍵句子提供微鷹架提示。"
+      },
+      {
+        stage: "Stage 4: Post-task (新聞真實情境)",
+        time: "4 mins",
+        title: "影片欣賞：真實的電競選手日常",
+        subtitle: "新聞報導：每天訓練 9 小時幕後大公開",
+        screenHtml: `
+          <div class="space-y-3 text-center">
+            <div class="bg-black/60 border border-slate-700 p-4 rounded-2xl flex flex-col items-center justify-center space-y-2">
+              <i class="fa-brands fa-youtube text-5xl text-rose-600"></i>
+              <p class="text-sm font-bold text-white">【十點不一樣】每天訓練9小時 電競選手幕後生活大公開</p>
+              <p class="text-xs text-slate-400 font-mono">播放時間：0:00 ~ 1:40</p>
+            </div>
+            <p class="text-xs text-amber-300">思考：真實選手遇到的 Pros 與 Cons 跟文章說的一樣嗎？</p>
+          </div>
+        `,
+        script: "「大家剛剛都整理得非常棒！但文章講的是真的嗎？我們來看一段真實的新聞報導，看看真正的職業電競選手是怎麼過每一天的！」",
+        reaction: "學生看到真實電競比賽現場非常興奮，但也對選手每天手腕痠痛、熬夜訓練的畫面感到震驚。",
+        tips: "在播放至「手腕發炎與訓練時數」時，輕聲提醒學生注意這就是剛剛讀到的 Cons。"
+      },
+      {
+        stage: "Stage 4: Post-task (生涯反思)",
+        time: "4 mins",
+        title: "我想成為職業玩家嗎？",
+        subtitle: "根據 Pros & Cons 表格做出我的選擇",
+        screenHtml: `
+          <div class="space-y-4 max-w-xl mx-auto">
+            <div class="p-4 bg-white/10 rounded-xl text-center space-y-2 border border-white/10">
+              <p class="text-sm font-bold text-amber-300">【反思分享句型】</p>
+              <p class="text-lg font-bold text-white leading-relaxed">
+                我 <span class="underline text-emerald-400">想／不想</span> 成為職業玩家，<br>
+                因為 <span class="underline text-blue-300">＿＿＿＿＿＿＿＿＿＿</span>。
+              </p>
+            </div>
+            <div class="text-[11px] text-slate-300 text-center">
+              每個人在意的東西不同，只要能說出你的理由，就是最棒的選擇！
+            </div>
+          </div>
+        `,
+        script: "「看完文章與影片，大家心裡都有答案了嗎？請大家在學習單最後一行寫下你的選擇。賴生，妳想不想成為職業玩家？為什麼呢？施生呢？大家都講得非常有道理！」",
+        reaction: "賴生說不想，因為手會痠而且想多陪家人；徐生說想，因為很想贏比賽；大家都依據優缺點講出理由。",
+        tips: "重視每個學生的自主抉擇，鼓勵學生尊重彼此不同的考量。"
+      },
+      {
+        stage: "Stage 5: Wrap up (總結與口訣複習)",
+        time: "2 mins",
+        title: "今天我們學到了什麼？",
+        subtitle: "策略複習：生活中的 Pros & Cons",
+        screenHtml: `
+          <div class="text-center space-y-4">
+            <h2 class="text-2xl font-black text-white">大功告成！超能力複習</h2>
+            <div class="inline-flex items-center gap-3 bg-white/10 p-3 rounded-2xl border border-white/20 text-sm font-bold text-amber-300">
+              <span>① 找訊息</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+              <span>② 想好壞</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+              <span>③ 做分類</span>
+            </div>
+            <p class="text-xs text-blue-200">這個策略以後不只讀英文，讀國文、社會，或做重要決定都能用！</p>
+          </div>
+        `,
+        script: "「太棒了！今天大家全部都學會了 Pros and Cons 策略三步驟！大家一起再大聲唸一次口訣：找訊息、想好壞、做分類！」",
+        reaction: "全班精神飽滿齊聲複誦口訣並比出手勢。",
+        tips: "強化策略向跨領域與生活的通用性。"
+      },
+      {
+        stage: "Stage 5: Wrap up (回家作業交代)",
+        time: "2 mins",
+        title: "課後探索任務：我的夢想職業作業單",
+        subtitle: "六大類 15 職群自主探索",
+        screenHtml: `
+          <div class="grid grid-cols-3 gap-3 text-center text-xs">
+            <div class="p-3 bg-slate-800 rounded-xl border border-slate-700">
+              <div class="text-2xl mb-1">🍰</div>
+              <strong class="text-white">廚師 / 甜點師</strong>
+              <p class="text-[10px] text-slate-400 mt-1">餐旅群探索單</p>
+            </div>
+            <div class="p-3 bg-slate-800 rounded-xl border border-slate-700">
+              <div class="text-2xl mb-1">🐶</div>
+              <strong class="text-white">寵物美容師</strong>
+              <p class="text-[10px] text-slate-400 mt-1">農業群探索單</p>
+            </div>
+            <div class="p-3 bg-slate-800 rounded-xl border border-slate-700">
+              <div class="text-2xl mb-1">🎬</div>
+              <strong class="text-white">影音創作者</strong>
+              <p class="text-[10px] text-slate-400 mt-1">藝術群探索單</p>
+            </div>
+          </div>
+        `,
+        script: "「最後發下大家今天最想了解的夢想職業作業單！回家請用今天學到的三步驟，找出這份工作的 Pros 與 Cons，下週我們再來聽大家分享！下課，謝謝大家！」",
+        reaction: "學生開心地接過印有自己夢想職業的專屬學習單，收進資料夾中。",
+        tips: "提醒劉生將作業單放入聯絡簿，並向賴生點頭致意道別。"
+      }
+    ];
+
+    function updateSlide() {
+      const slide = slidesData[currentSlide];
+      document.getElementById('slideIndicator').textContent = `Slide ${currentSlide + 1} / ${slidesData.length}`;
+      document.getElementById('slidePageNum').textContent = `P. ${currentSlide + 1}`;
+      document.getElementById('slideStageTag').textContent = slide.stage;
+      document.getElementById('slideContent').innerHTML = slide.screenHtml;
+      document.getElementById('slideTimeEst').textContent = slide.time;
+      document.getElementById('scriptText').textContent = slide.script;
+      document.getElementById('expectedStudentReaction').innerHTML = slide.reaction;
+      document.getElementById('specialEdPrompt').textContent = slide.tips;
+
+      // Update thumbnails active state
+      document.querySelectorAll('.thumb-item').forEach((t, idx) => {
+        if (idx === currentSlide) {
+          t.className = 'thumb-item p-2 rounded-lg text-center cursor-pointer text-[10px] font-bold bg-blue-600 text-white shadow-sm';
+        } else {
+          t.className = 'thumb-item p-2 rounded-lg text-center cursor-pointer text-[10px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-600';
+        }
+      });
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < slidesData.length - 1) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function jumpToSlide(idx) {
+      currentSlide = idx;
+      updateSlide();
+    }
+
+    function initThumbnails() {
+      const grid = document.getElementById('thumbGrid');
+      grid.innerHTML = slidesData.map((s, idx) => `
+        <div onclick="jumpToSlide(${idx})" class="thumb-item p-2 rounded-lg text-center cursor-pointer text-[10px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-600 transition-all">
+          P.${idx + 1} ${s.title.substring(0, 6)}...
+        </div>
+      `).join('');
+    }
+
+    // ----------------------------------------------------
+    // 5. Interactive Game Simulation (Strategy Tester)
+    // ----------------------------------------------------
+    const gameCards = [
+      {
+        id: 1,
+        text: "第一，與不同玩家對戰非常刺激。(Playing against different players is very exciting.)",
+        correct: "pro",
+        reason: "刺激且好玩，屬於正向收穫！"
+      },
+      {
+        id: 2,
+        text: "職業玩家沒有太多時間跟家人及朋友相處。(Do not have much time with family and friends.)",
+        correct: "con",
+        reason: "失去陪伴重要親友的時間，屬於代價與問題！"
+      },
+      {
+        id: 3,
+        text: "能結交新朋友，並與他們組隊作戰。(Make new friends and team up.)",
+        correct: "pro",
+        reason: "拓展社交人脈並找到隊友，是工作的好處！"
+      },
+      {
+        id: 4,
+        text: "有些玩家甚至有健康問題，因為時常熬夜且連續打好幾小時。(Have health problems / stay up late.)",
+        correct: "con",
+        reason: "身體傷害與熬夜，是嚴重的健康挑戰！"
+      },
+      {
+        id: 5,
+        text: "當他們成名了，有時候還可以賺進大筆財富。(Make lots of money.)",
+        correct: "pro",
+        reason: "帶來豐厚的經濟收入，是吸引人的優點！"
+      }
+    ];
+
+    let sortedCount = 0;
+
+    function renderGameCards() {
+      const container = document.getElementById('gameCardsContainer');
+      container.innerHTML = gameCards.map(card => `
+        <div id="gameCard-${card.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-xs transition-all">
+          <p class="font-medium text-slate-800 leading-relaxed">${card.text}</p>
+          <div class="flex items-center gap-2 pt-1">
+            <button onclick="handleSort(${card.id}, 'pro')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold flex items-center gap-1 shadow-sm transition-all active:scale-95">
+              <i class="fa-solid fa-thumbs-up"></i> 歸類至 Pros 👍
+            </button>
+            <button onclick="handleSort(${card.id}, 'con')" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg font-bold flex items-center gap-1 shadow-sm transition-all active:scale-95">
+              <i class="fa-solid fa-triangle-exclamation"></i> 歸類至 Cons ⚠️
+            </button>
+            <span id="cardFeedback-${card.id}" class="text-[11px] font-bold hidden ml-2"></span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleSort(id, choice) {
+      const card = gameCards.find(c => c.id === id);
+      const cardEl = document.getElementById(`gameCard-${id}`);
+      const fb = document.getElementById(`cardFeedback-${id}`);
+
+      if (choice === card.correct) {
+        cardEl.classList.add('opacity-40', 'pointer-events-none', 'scale-95');
+        
+        // Add item to appropriate dropzone
+        const targetZone = choice === 'pro' ? document.getElementById('prosDropZone') : document.getElementById('consDropZone');
+        
+        // Clear placeholder if first
+        if (targetZone.querySelector('p')) {
+          targetZone.innerHTML = '';
+        }
+
+        const tag = document.createElement('div');
+        tag.className = `p-2.5 rounded-lg border text-xs font-medium animate-fadeIn ${choice === 'pro' ? 'bg-white border-emerald-300 text-emerald-950' : 'bg-white border-rose-300 text-rose-950'}`;
+        tag.innerHTML = `<strong>${choice === 'pro' ? '✓ Pro:' : '✓ Con:'}</strong> ${card.text.substring(0, 32)}...`;
+        targetZone.appendChild(tag);
+
+        sortedCount++;
+        updateGameCounters();
+      } else {
+        fb.textContent = "再想一想喔！這句話是好處還是問題？";
+        fb.className = "text-[11px] font-bold text-rose-600 inline";
+        cardEl.classList.add('shake');
+        setTimeout(() => cardEl.classList.remove('shake'), 400);
+      }
+    }
+
+    function updateGameCounters() {
+      document.getElementById('gameScore').textContent = `進度：${sortedCount} / ${gameCards.length}`;
+      const prosItems = document.getElementById('prosDropZone').querySelectorAll('div').length;
+      const consItems = document.getElementById('consDropZone').querySelectorAll('div').length;
+      document.getElementById('prosCount').textContent = `${prosItems} 則`;
+      document.getElementById('consCount').textContent = `${consItems} 則`;
+
+      if (sortedCount === gameCards.length) {
+        document.getElementById('gameFinishBanner').classList.remove('hidden');
+      }
+    }
+
+    function resetGame() {
+      sortedCount = 0;
+      document.getElementById('prosDropZone').innerHTML = '<p class="text-slate-400 text-center py-8">點選左方卡片的「歸類至 Pros 👍」</p>';
+      document.getElementById('consDropZone').innerHTML = '<p class="text-slate-400 text-center py-8">點選左方卡片的「歸類至 Cons ⚠️」</p>';
+      document.getElementById('gameFinishBanner').classList.add('hidden');
+      renderGameCards();
+      updateGameCounters();
+    }
+
+    // ----------------------------------------------------
+    // Initialization
+    // ----------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      checkAuthOnLoad();
+      toggleWorksheetGroup('H');
+      initThumbnails();
+      updateSlide();
+      renderGameCards();
+    });
+  </script>
+</body>
+</html>
