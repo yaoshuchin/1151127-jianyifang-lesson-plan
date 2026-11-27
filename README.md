@@ -5,47 +5,37 @@
 ## 🎯 課程基本資訊
 - **教案編號**：P-2-R
 - **課程名稱**：《Dream Jobs, Two Sides! 夢想工作，不只一面！》
-- **教學對象**：英語 8 年級資源班（4 名學生：H 組 2 人、M 組 2 人）
+- **教學對象**：南投縣立南投國中 英語 8 年級資源班（4 名學生：H 組 2 人、M 組 2 人）
 - **教學單元**：康軒英語 8 上 Unit 4 Reading〈What’s your dream job?〉（職業玩家／電競選手）
 - **核心策略**：特殊教育閱讀策略——**Pros and Cons（優缺點分析）**，落實「找訊息、想好壞、做分類」三步驟口訣。
 - **教學時長**：1 節課（45 分鐘）
+- **教學地點**：南投國中 資源教室 3
 
 ---
 
-## 🔑 安全存取與防護
-- 本網頁預設設有密碼門禁保護（以維護特教學生評估資料與教學資產安全）：
-- **存取密碼**：`049`
+## 🔑 門禁安全密碼
+- 門禁授權密碼：`049`
 
 ---
 
-## 🌟 網頁五大核心模組
+## 🌐 快速線上網址與 QR Code
 
-1. **教案完整檢視與精緻化 (Lesson Plan & Matrix)**
-   - 學生個別學習條件與特需評估分析卡（聽障賴生、閱障施生、輕度智障徐生與劉生）
-   - 教室物理動線與座位安排（正對聽障生助聽視角、半弧形互動）
-   - 十二年國教 108 課綱核心素養、學習表現、學習內容與議題融入（閱J1、涯J11）對照矩陣
-   - 45 分鐘完整教學歷程（Warm up $\rightarrow$ Pre-task $\rightarrow$ Main task $\rightarrow$ Post-task $\rightarrow$ Wrap up）逐字引導話術與評量指標
-
-2. **差異化學習單與作業單 (Differentiated Worksheets)**
-   - 課文精簡雙語對照閱讀文本（職業玩家）
-   - H 組自主書寫版（高結構鷹架）vs M 組圖文提示版（微鷹架填空）一鍵切換預覽
-   - 課後延伸作業單：國中六大類 15 職群「我的夢想職業 Pros & Cons」策略遷移作業
-
-3. **45分鐘教學簡報 PPT 規劃 (Slide Deck & Teacher Script)**
-   - 逐頁簡報視覺展示台（共 11 頁主要節點）
-   - 各頁面配備教師逐字引導話術（Script）、學生預期反應（Interaction）與特教輔導提示（Tips）
-
-4. **說課與觀課焦點評量資料 (Observation Kit)**
-   - 10 分鐘實習說課綱要
-   - 四大教學創新與實習亮點
-   - 實習公開授課 觀課觀察焦點檢核表（目標策略、特需差異、班級經營、多元評量）
-
-5. **閱讀策略線上互動體驗區 (Interactive Simulator)**
-   - 線上即時體驗「找訊息 $\rightarrow$ 想好壞 $\rightarrow$ 做分類」，將課文句子歸類至 Pros 👍 或 Cons ⚠️。
+| 類型 | 網址 / 連結 | 說明 |
+| :--- | :--- | :--- |
+| **主要正式入口** | [https://yaoshuchin.github.io/1151127-jianyifang-lesson-plan/](https://yaoshuchin.github.io/1151127-jianyifang-lesson-plan/) | GitHub Pages 正式版 |
+| **主要縮網址 (TinyURL)** | [https://tinyurl.com/2be4gr4f](https://tinyurl.com/2be4gr4f) | 便捷輸入短網址 |
+| **備用縮網址 (is.gd)** | [https://is.gd/lfAmGS](https://is.gd/lfAmGS) | 備用極短分流 |
+| **原始碼倉庫** | [https://github.com/yaoshuchin/1151127-jianyifang-lesson-plan](https://github.com/yaoshuchin/1151127-jianyifang-lesson-plan) | 完整教材與教案原始檔 |
 
 ---
 
-## 🚀 部署說明 (GitHub Pages)
-本專案為純前端靜態單頁應用（SPA），整合 Tailwind CSS 與純原生 JavaScript，無複雜後端依賴。
-- 程式碼倉庫：GitHub
-- 預設首頁：`index.html`
+## 🌟 導覽分頁結構
+
+1. **邀請函**：雙面教學演示邀請卡展示（點擊放大）、觀課時程與地點說明
+2. **教案檢視**：學生個別條件分析、座位動線、108課綱對照矩陣、45分鐘流程與話術
+3. **學習單/作業單**：原版全彩學習單印刷稿、H組/M組雙層次切換、15職群生涯遷移作業單
+4. **45分鐘簡報**：逐頁簡報大綱展示器、教師引導逐字語（Script）、學生預期反應與特教提示
+5. **說課與觀課**：10分鐘說課大綱、四大教學亮點、觀課觀察焦點檢核表
+6. **互動體驗**：線上即時體驗「找訊息 ➔ 想好壞 ➔ 做分類」操作
+7. **南投國中**：學校簡介、辦學精神、Google 互動地圖、觀課動線與校園寫真
+8. **QR**：正式/備用縮網址、可放大高解析度 QR Code、報到處實體立牌列印提示
