@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>簡怡芳實習教師 教學計畫成果網頁 | Dream Jobs, Two Sides!</title>
+  <title>簡怡芳實習教師 教學計畫成果網頁 | Dream Jobs, Two Sides! ｜ 南投國中英語資源班</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Font Awesome Icons -->
@@ -94,14 +94,16 @@
         <i class="fa-solid fa-graduation-cap"></i>
       </div>
 
-      <h2 class="text-2xl font-bold text-slate-900 tracking-tight">實習教師教案成果展</h2>
-      <p class="text-sm text-slate-500 mt-1">簡怡芳 老師 ｜ 國中英語資源班教學演示</p>
+      <h2 class="text-2xl font-bold text-slate-900 tracking-tight">實習教師教學成果展</h2>
+      <p class="text-sm text-slate-500 mt-1">簡怡芳 老師 ｜ 南投國中英語資源班教學演示</p>
 
-      <div class="my-6 p-4 bg-slate-50 rounded-xl border border-slate-200/80 text-left">
-        <div class="flex items-center text-xs font-semibold text-slate-600 mb-1">
-          <i class="fa-solid fa-shield-halved text-blue-600 mr-1.5"></i> 訪客安全驗證
+      <!-- Invitation Card Mini Thumbnail in Gate -->
+      <div class="my-4 p-2 bg-amber-50/60 rounded-xl border border-amber-200/60 flex items-center gap-3 text-left">
+        <img src="assets/welcome_card1.jpeg" alt="邀請卡縮圖" class="w-16 h-12 object-cover rounded-lg shadow-sm border border-amber-300 flex-shrink-0" onerror="this.src='1151127觀迎卡1.jpeg'">
+        <div class="text-[11px] text-amber-900 leading-tight">
+          <strong class="font-bold text-amber-950 block">教學演示邀請函已就緒</strong>
+          2026.12.04 (五) 13:05-13:50 ｜ 資源教室 3
         </div>
-        <p class="text-xs text-slate-500">本教學成果包含特殊需求學生個別化評估與教案教材資料，請輸入存取授權密碼開啟。</p>
       </div>
 
       <form id="gateForm" onsubmit="handlePasswordSubmit(event)" class="space-y-4">
@@ -132,7 +134,7 @@
       </form>
 
       <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-400 flex justify-between items-center">
-        <span>授權訪客身分：輔導教授 / 評審委員</span>
+        <span>授權訪客：輔導教授 / 評審委員</span>
         <span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded font-mono font-medium">密碼: 049</span>
       </div>
     </div>
@@ -158,7 +160,7 @@
               <div class="flex items-center gap-2">
                 <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">簡怡芳 實習教師 教學計畫成果網頁</h1>
                 <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-                  英語8年級資源班
+                  南投國中 英語8年級資源班
                 </span>
               </div>
               <p class="text-xs text-slate-500 hidden sm:block">Dream Jobs, Two Sides! 夢想工作，不只一面！(Pros and Cons 閱讀策略)</p>
@@ -179,26 +181,34 @@
         </div>
 
         <!-- 導航分頁 (Tabs) -->
-        <nav class="flex space-x-1 sm:space-x-4 overflow-x-auto hide-scrollbar -mb-px pt-1 text-sm font-medium border-t border-slate-100">
-          <button onclick="switchTab('tab-plan')" id="btn-tab-plan" class="tab-btn active-tab py-2.5 px-3 border-b-2 font-semibold flex items-center gap-2 text-blue-600 border-blue-600 whitespace-nowrap">
+        <nav class="flex space-x-1 sm:space-x-3 overflow-x-auto hide-scrollbar -mb-px pt-1 text-sm font-medium border-t border-slate-100">
+          <button onclick="switchTab('tab-cover')" id="btn-tab-cover" class="tab-btn active-tab py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-blue-600 border-blue-600 whitespace-nowrap">
+            <i class="fa-solid fa-envelope-open-text"></i>
+            <span>封面與觀課邀請函</span>
+          </button>
+          <button onclick="switchTab('tab-plan')" id="btn-tab-plan" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-slate-500 hover:text-slate-700 border-transparent whitespace-nowrap">
             <i class="fa-solid fa-file-lines"></i>
             <span>1. 教案檢視與精緻化</span>
           </button>
-          <button onclick="switchTab('tab-worksheet')" id="btn-tab-worksheet" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-2 text-slate-500 hover:text-slate-700 border-transparent whitespace-nowrap">
+          <button onclick="switchTab('tab-worksheet')" id="btn-tab-worksheet" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-slate-500 hover:text-slate-700 border-transparent whitespace-nowrap">
             <i class="fa-solid fa-file-pen"></i>
             <span>2. 差異化學習單/作業單</span>
           </button>
-          <button onclick="switchTab('tab-ppt')" id="btn-tab-ppt" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-2 text-slate-500 hover:text-slate-700 border-transparent whitespace-nowrap">
+          <button onclick="switchTab('tab-ppt')" id="btn-tab-ppt" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-slate-500 hover:text-slate-700 border-transparent whitespace-nowrap">
             <i class="fa-solid fa-desktop"></i>
             <span>3. 45分鐘簡報與引導話術</span>
           </button>
-          <button onclick="switchTab('tab-observation')" id="btn-tab-observation" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-2 text-slate-500 hover:text-slate-700 border-transparent whitespace-nowrap">
+          <button onclick="switchTab('tab-observation')" id="btn-tab-observation" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-slate-500 hover:text-slate-700 border-transparent whitespace-nowrap">
             <i class="fa-solid fa-clipboard-check"></i>
             <span>4. 說課與觀課焦點評量</span>
           </button>
-          <button onclick="switchTab('tab-interactive')" id="btn-tab-interactive" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-2 text-amber-600 hover:text-amber-700 border-transparent whitespace-nowrap bg-amber-50/50 rounded-t-lg">
+          <button onclick="switchTab('tab-interactive')" id="btn-tab-interactive" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-amber-600 hover:text-amber-700 border-transparent whitespace-nowrap bg-amber-50/50 rounded-t-lg">
             <i class="fa-solid fa-gamepad"></i>
             <span>5. 策略互動體驗區</span>
+          </button>
+          <button onclick="switchTab('tab-school')" id="btn-tab-school" class="tab-btn py-2.5 px-3 border-b-2 font-semibold flex items-center gap-1.5 text-emerald-600 hover:text-emerald-700 border-transparent whitespace-nowrap bg-emerald-50/50 rounded-t-lg">
+            <i class="fa-solid fa-school"></i>
+            <span>6. 南投國中校園與地圖</span>
           </button>
         </nav>
       </div>
@@ -208,9 +218,119 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 
       <!-- ======================================================== -->
+      <!-- TAB 0: 網頁封面與觀課邀請函 (Welcome Invitation Cards)    -->
+      <!-- ======================================================== -->
+      <section id="tab-cover" class="tab-content space-y-8">
+        
+        <!-- Welcome Hero Banner -->
+        <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-900 text-white rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+          <div class="absolute -right-16 -bottom-16 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          
+          <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-white/10">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-full shadow-md mb-3">
+                <i class="fa-solid fa-bell"></i> 特教領域 ｜ 國中教學演示公開授課邀請
+              </div>
+              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                《Dream Jobs, Two Sides! 夢想工作，不只一面！》
+              </h2>
+              <p class="text-blue-200 text-sm mt-2 font-medium">
+                南投縣立南投國民中學 英語8年級資源班 ｜ 實習教學者：<span class="text-white font-bold underline">簡怡芳</span> 老師
+              </p>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 text-xs space-y-1.5 flex-shrink-0">
+              <div class="text-amber-300 font-bold flex items-center gap-1.5 text-sm mb-1">
+                <i class="fa-regular fa-calendar-check"></i> 觀課時段與地點
+              </div>
+              <div><strong>日期：</strong>115.12.04（星期五）第五節課</div>
+              <div><strong>時間：</strong>13:05 ~ 13:50（共45分鐘）</div>
+              <div><strong>地點：</strong>南投國中 資源教室 3</div>
+            </div>
+          </div>
+
+          <!-- Cards Presentation Gallery (Front and Back) -->
+          <div class="mt-8 space-y-4">
+            <div class="flex items-center justify-between text-xs text-blue-200">
+              <span class="font-bold flex items-center gap-2">
+                <i class="fa-solid fa-images text-amber-400"></i>
+                教學演示邀請卡展示（點擊任一卡片可放大檢視高畫質原圖）
+              </span>
+              <span class="hidden sm:inline text-blue-300/80">雙面設計：邀請函主視覺正面 ＆ 課程重點內頁</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              
+              <!-- Card 1: 正面 -->
+              <div class="bg-white/5 border-2 border-white/20 hover:border-amber-400 rounded-2xl p-3 shadow-xl transition-all group relative flex flex-col justify-between">
+                <div class="overflow-hidden rounded-xl bg-amber-50 cursor-pointer" onclick="openLightbox('assets/welcome_card1.jpeg', '教學演示邀請函 正面')">
+                  <img 
+                    src="assets/welcome_card1.jpeg" 
+                    alt="教學演示邀請函1" 
+                    class="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                    onerror="this.src='1151127觀迎卡1.jpeg'"
+                  />
+                </div>
+                <div class="mt-3 flex items-center justify-between text-xs px-1">
+                  <div>
+                    <span class="font-bold text-amber-300 block">觀迎卡 ① 正面：邀請函主視覺</span>
+                    <span class="text-slate-300 text-[11px]">2026.12.04 夢想不只一面 ｜ 資源教室 3</span>
+                  </div>
+                  <button onclick="openLightbox('assets/welcome_card1.jpeg', '教學演示邀請函 正面')" class="px-2.5 py-1 bg-white/20 hover:bg-amber-400 hover:text-slate-900 text-white rounded-lg text-[11px] font-bold transition-colors">
+                    <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>放大
+                  </button>
+                </div>
+              </div>
+
+              <!-- Card 2: 內頁 -->
+              <div class="bg-white/5 border-2 border-white/20 hover:border-amber-400 rounded-2xl p-3 shadow-xl transition-all group relative flex flex-col justify-between">
+                <div class="overflow-hidden rounded-xl bg-amber-50 cursor-pointer" onclick="openLightbox('assets/welcome_card2.jpeg', '教學演示邀請函 內頁重點')">
+                  <img 
+                    src="assets/welcome_card2.jpeg" 
+                    alt="教學演示邀請函2" 
+                    class="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                    onerror="this.src='1151127觀迎卡2.jpeg'"
+                  />
+                </div>
+                <div class="mt-3 flex items-center justify-between text-xs px-1">
+                  <div>
+                    <span class="font-bold text-amber-300 block">觀迎卡 ② 內頁：敬邀老師與課程重點</span>
+                    <span class="text-slate-300 text-[11px]">閱讀策略三步驟：找訊息 Find ➔ 想好壞 Think ➔ 做分類 Sort</span>
+                  </div>
+                  <button onclick="openLightbox('assets/welcome_card2.jpeg', '教學演示邀請函 內頁重點')" class="px-2.5 py-1 bg-white/20 hover:bg-amber-400 hover:text-slate-900 text-white rounded-lg text-[11px] font-bold transition-colors">
+                    <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>放大
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Quick Navigation Link in Cover -->
+          <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <div class="text-xs text-blue-200">
+              歡迎長官、指導教授、輔導教師與教育先進撥冗蒞臨指導，點擊下方快捷鍵進入完整教案與教材！
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="switchTab('tab-plan')" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs transition-colors flex items-center gap-1.5 shadow-md">
+                <span>檢視完整教案</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <button onclick="switchTab('tab-school')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition-colors flex items-center gap-1.5 shadow-md">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span>南投國中交通與校園</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ======================================================== -->
       <!-- TAB 1: 教案完整檢視與精緻化                              -->
       <!-- ======================================================== -->
-      <section id="tab-plan" class="tab-content space-y-8">
+      <section id="tab-plan" class="tab-content hidden space-y-8">
         
         <!-- Hero Header Card -->
         <div class="bg-gradient-to-br from-blue-900 via-indigo-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
@@ -248,7 +368,7 @@
               </div>
               <div class="flex justify-between items-center border-b border-white/10 pb-2">
                 <span class="text-blue-200">教學對象</span>
-                <span class="font-bold text-white">英語8年級資源班（4位學生）</span>
+                <span class="font-bold text-white">南投國中 英語8年級資源班（4位學生）</span>
               </div>
               <div class="flex justify-between items-center border-b border-white/10 pb-2">
                 <span class="text-blue-200">教學類型</span>
@@ -345,7 +465,7 @@
             <div>
               <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
                 <i class="fa-solid fa-shapes text-blue-600"></i>
-                教室空間與座位動線安排
+                資源教室3 空間與座位動線
               </h3>
               <p class="text-xs text-slate-500 mb-4">依聽障生助聽視角、專注力提醒與異質/同質互動配置最佳視線。</p>
 
@@ -690,6 +810,34 @@
           </div>
         </div>
 
+        <!-- 原版全彩設計圖卡展示 (Original Designed Worksheet Image) -->
+        <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white rounded-2xl p-6 shadow-md space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-palette text-amber-400"></i>
+              <h4 class="font-bold text-base">課堂實際發放：全彩「優缺點閱讀地圖 Pros & Cons」學習單印刷圖稿</h4>
+            </div>
+            <button onclick="openLightbox('assets/image2.png', '優缺點閱讀地圖 全彩印刷稿')" class="px-3 py-1 bg-white/20 hover:bg-amber-400 hover:text-slate-900 text-xs font-bold rounded-lg transition-colors">
+              <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>放大檢視高畫質圖檔
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 bg-white/5 rounded-xl p-2 border border-white/10 cursor-pointer overflow-hidden" onclick="openLightbox('assets/image2.png', '優缺點閱讀地圖 全彩印刷稿')">
+              <img src="assets/image2.png" alt="優缺點閱讀地圖學習單" class="w-full h-auto rounded-lg shadow-lg hover:scale-[1.01] transition-transform">
+            </div>
+            <div class="md:col-span-5 space-y-3 text-xs leading-relaxed text-blue-100">
+              <p class="font-bold text-amber-300 text-sm">【特教視覺化教材設計巧思】</p>
+              <ul class="space-y-2 list-disc list-inside">
+                <li><strong>色彩區塊化引導</strong>：藍色（介紹）、粉紅（Pros 好處）、紫色（Cons 缺點），幫助學生建立認知分區。</li>
+                <li><strong>電競主題圖像包裝</strong>：以專業電競耳機、獎盃、手把等元素提升國二特教學生的學習動機。</li>
+                <li><strong>閱讀線索對應表</strong>：題目依閱讀線索（Reading Clue）與引導問題逐行編排，降低閱讀跳行負載。</li>
+                <li><strong>反思句型微鷹架</strong>：附帶 <code class="bg-white/20 px-1 py-0.5 rounded text-white font-mono">want / don't want</code> 選擇題，讓各程度學生皆能動手完成。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
         <!-- 課文文本閱讀材料 (Reading Material Card) -->
         <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-md space-y-4">
           <div class="flex items-center justify-between border-b border-white/10 pb-3">
@@ -732,7 +880,7 @@
               <h2 class="text-xl font-black text-slate-900 mt-1">Dream Jobs, Two Sides! 職業玩家優缺點分析</h2>
             </div>
             <div class="flex items-center gap-4 text-xs font-medium text-slate-600">
-              <span>班級：8年級資源班</span>
+              <span>班級：南投國中 8年級資源班</span>
               <span>姓名：＿＿＿＿＿＿</span>
               <span>座號：＿＿</span>
             </div>
@@ -868,7 +1016,7 @@
             <div>
               <div class="flex items-center gap-2">
                 <span class="px-2.5 py-0.5 bg-blue-100 text-blue-800 text-xs font-bold rounded-full">課堂實境簡報</span>
-                <span class="text-xs text-slate-400">總計 14 頁 完整動態流程</span>
+                <span class="text-xs text-slate-400">總計 11 頁 完整動態流程</span>
               </div>
               <h3 class="text-xl font-bold text-slate-900 mt-1">45分鐘教學簡報逐頁大綱、視覺圖卡與教師逐字引導話術</h3>
             </div>
@@ -879,7 +1027,7 @@
                 <i class="fa-solid fa-chevron-left mr-1"></i> 上一頁
               </button>
               <span id="slideIndicator" class="font-mono text-xs font-bold px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg">
-                Slide 1 / 14
+                Slide 1 / 11
               </span>
               <button onclick="nextSlide()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">
                 下一頁 <i class="fa-solid fa-chevron-right ml-1"></i>
@@ -901,7 +1049,7 @@
                   <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
                   <span class="ml-2 font-mono text-[11px] text-slate-400" id="slideStageTag">Stage 1: Warm up</span>
                 </div>
-                <span class="font-sans font-medium text-slate-400 text-[11px]">8年級英語資源班 ｜ 簡怡芳 老師</span>
+                <span class="font-sans font-medium text-slate-400 text-[11px]">南投國中 8年級英語資源班 ｜ 簡怡芳 老師</span>
               </div>
 
               <!-- Main Slide Screen Content (Rendered by JS) -->
@@ -958,7 +1106,7 @@
           <!-- Slide Thumbnails Grid -->
           <div class="border-t border-slate-100 pt-4">
             <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">簡報頁面快速跳轉目錄</h4>
-            <div id="thumbGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
+            <div id="thumbGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11 gap-2">
               <!-- Rendered via JS -->
             </div>
           </div>
@@ -1272,13 +1420,242 @@
 
       </section>
 
+      <!-- ======================================================== -->
+      <!-- TAB 6: 南投國中校園簡介與地圖 (School & Google Maps)       -->
+      <!-- ======================================================== -->
+      <section id="tab-school" class="tab-content hidden space-y-8">
+        
+        <!-- School Intro Header -->
+        <div class="bg-gradient-to-r from-emerald-800 via-teal-900 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-white/10 pb-6 mb-6">
+            <div>
+              <span class="px-3 py-1 bg-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-full shadow-sm mb-2 inline-block">
+                實習實施學校 ｜ 觀課演示場域
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-1">
+                南投縣立南投國民中學
+              </h2>
+              <p class="text-emerald-200 text-xs sm:text-sm mt-1">
+                Nantou Junior High School ｜ 創校於民國51年，南投市歷史最悠久之初中學府
+              </p>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 text-xs space-y-2 flex-shrink-0">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-amber-400"></i>
+                <span><strong>校址：</strong>54061 南投縣南投市漳和里祖祠路 361 號</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-phone text-amber-400"></i>
+                <span><strong>電話：</strong>(049) 222-2549</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-globe text-amber-400"></i>
+                <a href="https://ntjh.ntct.edu.tw" target="_blank" class="text-emerald-300 underline hover:text-white">學校官方網站 (ntjh.ntct.edu.tw)</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- School Vision & Culture -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-white/5 p-4 rounded-xl border border-white/10 space-y-1">
+              <strong class="text-amber-300 text-sm block">辦學精神標語</strong>
+              <p class="text-slate-200">「美麗南投、優質校園；堅忍奮鬥發揮生命潛能、信心樂觀突破自我瓶頸」</p>
+            </div>
+            <div class="bg-white/5 p-4 rounded-xl border border-white/10 space-y-1">
+              <strong class="text-emerald-300 text-sm block">歷史與九二一重建</strong>
+              <p class="text-slate-200">民國88年震後由慈濟功德會規劃援建，兼具人性化、防震安全與斜屋頂綠能建築美學。</p>
+            </div>
+            <div class="bg-white/5 p-4 rounded-xl border border-white/10 space-y-1">
+              <strong class="text-sky-300 text-sm block">特教資源班教學環境</strong>
+              <p class="text-slate-200">設有完整無障礙設施、專屬特教資源教室（電子白板、分組圓桌），落實個別化教學（IEP）。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Map Embed & Transportation Guide -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          
+          <!-- Google Map (7 cols) -->
+          <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-map-location-dot text-emerald-600"></i>
+                南投國中 Google 互動衛星定位地圖
+              </h3>
+              <a href="https://maps.google.com/?q=南投縣立南投國民中學" target="_blank" class="text-xs text-blue-600 hover:underline flex items-center gap-1">
+                <span>在新分頁開啟 Google Maps</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+
+            <!-- Responsive Google Map Iframe -->
+            <div class="w-full h-[380px] rounded-xl overflow-hidden border border-slate-200 shadow-inner bg-slate-100">
+              <iframe 
+                title="南投國中地理位置圖"
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                loading="lazy" 
+                allowfullscreen 
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=南投縣立南投國民中學&t=&z=16&ie=UTF8&iwloc=&output=embed">
+              </iframe>
+            </div>
+
+            <div class="text-[11px] text-slate-500 flex items-center justify-between pt-1">
+              <span>座標參考：23.9168° N, 120.6788° E</span>
+              <span class="text-emerald-700 font-semibold"><i class="fa-solid fa-route mr-1"></i> 國道3號南投交流道下約 8 分鐘車程</span>
+            </div>
+          </div>
+
+          <!-- Transportation & Entrance Information (5 cols) -->
+          <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2 border-b border-slate-100 pb-3">
+                <i class="fa-solid fa-compass-drafting text-blue-600"></i>
+                觀課訪客校園動線與交通指引
+              </h3>
+
+              <div class="space-y-4 text-xs mt-4">
+                
+                <div class="p-3.5 bg-blue-50/70 rounded-xl border border-blue-200 space-y-1.5">
+                  <span class="font-bold text-blue-900 flex items-center gap-1.5 text-xs">
+                    <i class="fa-solid fa-door-open text-blue-600"></i>
+                    主要校門出入口說明
+                  </span>
+                  <p class="text-slate-600 leading-relaxed">
+                    <strong>1. 祖祠路大門（正門）：</strong>位於祖祠路361號，設有警衛室與步行動線，供訪客簽到及步行出入。
+                  </p>
+                  <p class="text-slate-600 leading-relaxed">
+                    <strong>2. 文林路南中門：</strong>位於文林路側，適合開車接送或訪客車輛進出與停放。
+                  </p>
+                </div>
+
+                <div class="p-3.5 bg-amber-50/70 rounded-xl border border-amber-200 space-y-1.5">
+                  <span class="font-bold text-amber-900 flex items-center gap-1.5 text-xs">
+                    <i class="fa-solid fa-square-parking text-amber-600"></i>
+                    觀課來賓車輛停放
+                  </span>
+                  <p class="text-slate-600 leading-relaxed">
+                    蒞校指導之長官與教授，請由祖祠路正門或文林路口進入，告知警衛參加「特教領域 簡怡芳老師 教學演示」，引導停放至行政大樓前來賓停車區。
+                  </p>
+                </div>
+
+                <div class="p-3.5 bg-emerald-50/70 rounded-xl border border-emerald-200 space-y-1.5">
+                  <span class="font-bold text-emerald-900 flex items-center gap-1.5 text-xs">
+                    <i class="fa-solid fa-chalkboard-user text-emerald-600"></i>
+                    演示地點：資源教室 3 動線
+                  </span>
+                  <p class="text-slate-600 leading-relaxed">
+                    從大門穿堂直行，沿著無障礙斜坡通道前往專屬教學大樓，沿途均貼有<strong>「簡怡芳老師教學演示」</strong>指標，現場將由實習輔導教師協助引導接待。
+                  </p>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>報到時間：12:50 ~ 13:00</span>
+              <span class="font-bold text-slate-700">演示開始：13:05</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Campus Photo Gallery -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-camera-retro text-emerald-600"></i>
+                南投國中 校園寫真與活動紀實照片相簿
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">優美舒適的求學環境、宏偉開闊的活動中心、多功能科技學習空間</p>
+            </div>
+            <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full font-medium">共 4 幅校園實景記錄</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <!-- Photo 1: Auditorium -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm group hover:border-emerald-500 transition-all cursor-pointer flex flex-col" onclick="openLightbox('assets/campus1.jpg', '南投國中 宏偉活動中心禮堂舞台')">
+              <div class="h-44 overflow-hidden bg-slate-100">
+                <img src="assets/campus1.jpg" alt="南投國中活動中心" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <div class="p-3 bg-white flex-1 flex flex-col justify-between">
+                <div>
+                  <strong class="text-xs font-bold text-slate-800 block">活動中心與禮堂大舞台</strong>
+                  <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">開學典禮與全校集會會場，展現「美麗南投、優質校園」的精神標語。</p>
+                </div>
+                <span class="text-[10px] text-emerald-600 font-bold mt-2 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-expand"></i> 點擊放大檢視
+                </span>
+              </div>
+            </div>
+
+            <!-- Photo 2: Campus Hall / Activity -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm group hover:border-emerald-500 transition-all cursor-pointer flex flex-col" onclick="openLightbox('assets/campus_auditorium2.jpg', '友善校園全校師生集會')">
+              <div class="h-44 overflow-hidden bg-slate-100">
+                <img src="assets/campus_auditorium2.jpg" alt="友善校園集會" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <div class="p-3 bg-white flex-1 flex flex-col justify-between">
+                <div>
+                  <strong class="text-xs font-bold text-slate-800 block">全校友善校園師生集會</strong>
+                  <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">多元關懷與友善包容的校園氛圍，注重每位特教學生的正向受教權。</p>
+                </div>
+                <span class="text-[10px] text-emerald-600 font-bold mt-2 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-expand"></i> 點擊放大檢視
+                </span>
+              </div>
+            </div>
+
+            <!-- Photo 3: Multi-purpose Learning -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm group hover:border-emerald-500 transition-all cursor-pointer flex flex-col" onclick="openLightbox('assets/campus3.jpg', '校務研習與多元教學場域')">
+              <div class="h-44 overflow-hidden bg-slate-100">
+                <img src="assets/campus3.jpg" alt="校園研習" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <div class="p-3 bg-white flex-1 flex flex-col justify-between">
+                <div>
+                  <strong class="text-xs font-bold text-slate-800 block">教師研習與智慧教學環境</strong>
+                  <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">設備齊全的研習會議室與電子白板科技教學資源，支持實習教師教學創新。</p>
+                </div>
+                <span class="text-[10px] text-emerald-600 font-bold mt-2 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-expand"></i> 點擊放大檢視
+                </span>
+              </div>
+            </div>
+
+            <!-- Photo 4: Campus Life / Safety -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm group hover:border-emerald-500 transition-all cursor-pointer flex flex-col" onclick="openLightbox('assets/campus_poster.jpg', '友善校園宣導與人文校風')">
+              <div class="h-44 overflow-hidden bg-slate-100">
+                <img src="assets/campus_poster.jpg" alt="友善校園文宣" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <div class="p-3 bg-white flex-1 flex flex-col justify-between">
+                <div>
+                  <strong class="text-xs font-bold text-slate-800 block">友善校園文化與生命教育</strong>
+                  <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">注重品德教育與生涯適性發展，為學生開創多元探索的學習舞台。</p>
+                </div>
+                <span class="text-[10px] text-emerald-600 font-bold mt-2 inline-flex items-center gap-1">
+                  <i class="fa-solid fa-expand"></i> 點擊放大檢視
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
     </main>
 
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400 no-print">
       <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
         <div>
-          國中英語領域實習成果展演 ｜ 實習教師：<strong class="text-slate-700">簡怡芳</strong> 老師
+          國中英語領域實習成果展演 ｜ 實習教師：<strong class="text-slate-700">簡怡芳</strong> 老師 ｜ 實習學校：<strong class="text-slate-700">南投縣立南投國中</strong>
         </div>
         <div>
           康軒英語8上第四課 Reading 閱讀策略融合教學計畫 (教案編號: P-2-R)
@@ -1289,6 +1666,22 @@
       </div>
     </footer>
 
+  </div>
+
+
+  <!-- ======================================================== -->
+  <!-- LIGHTBOX MODAL FOR IMAGES                                -->
+  <!-- ======================================================== -->
+  <div id="imageLightbox" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex flex-col items-center justify-center p-4">
+    <div class="absolute top-4 right-4 flex items-center gap-3">
+      <span id="lightboxCaption" class="text-white text-xs font-bold bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm"></span>
+      <button onclick="closeLightbox()" class="text-white hover:text-amber-400 text-2xl px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition-all">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="max-w-5xl max-h-[85vh] p-2 flex items-center justify-center">
+      <img id="lightboxImg" src="" alt="放大檢視" class="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl">
+    </div>
   </div>
 
 
@@ -1359,20 +1752,53 @@
     // ----------------------------------------------------
     function switchTab(tabId) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById(tabId).classList.remove('hidden');
+      const targetTab = document.getElementById(tabId);
+      if (targetTab) {
+        targetTab.classList.remove('hidden');
+      }
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('active-tab', 'text-blue-600', 'border-blue-600');
+        btn.classList.remove('active-tab', 'text-blue-600', 'border-blue-600', 'text-emerald-600', 'border-emerald-600', 'text-amber-600', 'border-amber-600');
         btn.classList.add('text-slate-500', 'border-transparent');
       });
 
       const activeBtn = document.getElementById('btn-' + tabId);
       if (activeBtn) {
-        activeBtn.classList.add('active-tab', 'text-blue-600', 'border-blue-600');
+        if (tabId === 'tab-school') {
+          activeBtn.classList.add('active-tab', 'text-emerald-600', 'border-emerald-600');
+        } else if (tabId === 'tab-interactive') {
+          activeBtn.classList.add('active-tab', 'text-amber-600', 'border-amber-600');
+        } else {
+          activeBtn.classList.add('active-tab', 'text-blue-600', 'border-blue-600');
+        }
         activeBtn.classList.remove('text-slate-500', 'border-transparent');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    // ----------------------------------------------------
+    // Lightbox Modal
+    // ----------------------------------------------------
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('imageLightbox');
+      const img = document.getElementById('lightboxImg');
+      const cap = document.getElementById('lightboxCaption');
+      img.src = src;
+      cap.textContent = caption || '放大檢視';
+      modal.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('imageLightbox');
+      modal.classList.add('hidden');
+      document.getElementById('lightboxImg').src = '';
+    }
+
+    document.getElementById('imageLightbox').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeLightbox();
+      }
+    });
 
     // ----------------------------------------------------
     // 3. Worksheet Group Switcher (H vs M)
@@ -1500,7 +1926,7 @@
         screenHtml: `
           <div class="text-center space-y-4">
             <span class="inline-block px-3 py-1 bg-amber-400 text-slate-950 font-black text-xs rounded-full uppercase tracking-wider">
-              8年級英語資源班 閱讀策略課程
+              南投國中 8年級英語資源班 閱讀策略課程
             </span>
             <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Dream Jobs, Two Sides!
@@ -1813,7 +2239,7 @@
       const grid = document.getElementById('thumbGrid');
       grid.innerHTML = slidesData.map((s, idx) => `
         <div onclick="jumpToSlide(${idx})" class="thumb-item p-2 rounded-lg text-center cursor-pointer text-[10px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-600 transition-all">
-          P.${idx + 1} ${s.title.substring(0, 6)}...
+          P.${idx + 1} ${s.title.substring(0, 5)}...
         </div>
       `).join('');
     }
